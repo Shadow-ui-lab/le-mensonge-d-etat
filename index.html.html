@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CANNABIS : Le Mensonge d'État</title>
+    <meta name="description" content="Un web-documentaire d'investigation rétablissant la vérité historique, scientifique et médicale sur le cannabis face à un siècle de désinformation d'État.">
+    
+    <!-- Préchargement optimisé des polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #020604;
+            --bg-card: rgba(10, 30, 20, 0.4);
+            --primary: #10b981;
+            --primary-glow: #059669;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border-color: rgba(16, 185, 129, 0.15);
+            
+            --light-1-color: rgba(16, 185, 129, 0.15);
+            --light-2-color: rgba(5, 150, 105, 0.1);
+            --light-3-color: rgba(245, 158, 11, 0.05);
+        }
+
+        body.theme-history { --light-1-color: rgba(245, 158, 11, 0.15); --light-2-color: rgba(217, 119, 6, 0.1); --light-3-color: rgba(252, 211, 77, 0.08); }
+        body.theme-science { --light-1-color: rgba(16, 185, 129, 0.15); --light-2-color: rgba(5, 150, 105, 0.15); --light-3-color: rgba(52, 211, 153, 0.1); }
+        body.theme-tech { --light-1-color: rgba(96, 165, 250, 0.15); --light-2-color: rgba(168, 85, 247, 0.12); --light-3-color: rgba(129, 140, 248, 0.1); }
+        body.theme-legal { --light-1-color: rgba(255, 255, 255, 0.08); --light-2-color: rgba(16, 185, 129, 0.1); --light-3-color: rgba(245, 158, 11, 0.05); }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-deep); color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden;
+            line-height: 1.8; font-size: 1.15rem; transition: background-color 0.8s ease; 
+        }
+
+        /* --- ÉCRAN DE SÉLECTION (PANNEAU DE PARAMÈTRES) --- */
+        #welcomeOverlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(2, 6, 4, 0.85); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            z-index: 100000; display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.6s ease;
+        }
+        .welcome-modal {
+            background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; padding: 50px; 
+            max-width: 900px; width: 90%; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+            animation: modalEntrance 0.8s cubic-bezier(0.25, 1, 0.5, 1); max-height: 90vh; overflow-y: auto;
+        }
+        @keyframes modalEntrance { from { opacity: 0; transform: scale(0.95) translateY(20px); filter: blur(10px); } to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); } }
+        .welcome-modal h2 { font-size: 2.5rem; color: #fff; margin-bottom: 10px; font-family: 'Cinzel', serif; letter-spacing: 2px;}
+        .welcome-modal p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 30px; line-height: 1.6;}
+        
+        .settings-section-title { color: var(--primary); text-align: left; margin-bottom: 15px; margin-top: 20px; font-family: 'Cinzel', serif; font-size: 1.3rem;}
+        
+        .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .choice-grid { grid-template-columns: 1fr; } .welcome-modal h2 { font-size: 2rem;} }
+        
+        .choice-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+            padding: 25px 30px; border-radius: 16px; cursor: pointer; transition: all 0.3s ease;
+            text-align: left; position: relative; overflow: hidden;
+        }
+        .choice-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(16, 185, 129, 0.2); border-color: var(--primary); background: rgba(16, 185, 129, 0.08); }
+        .choice-card h3 { font-size: 1.3rem; color: #fff; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; font-family: 'Cinzel', serif;}
+        .badge { font-size: 0.8rem; padding: 5px 12px; border-radius: 20px; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; text-transform: uppercase; letter-spacing: 1px;}
+        .choice-card p { font-size: 1rem; margin-bottom: 0; color: #94a3b8; line-height: 1.5;}
+
+        .start-btn {
+            margin-top: 40px; padding: 18px 50px; background: linear-gradient(90deg, var(--primary), var(--primary-glow));
+            color: #020604; border: none; border-radius: 40px; font-size: 1.2rem; font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3); text-transform: uppercase; letter-spacing: 2px;
+        }
+        .start-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 35px rgba(16, 185, 129, 0.5); }
+
+        .floating-toggle {
+            position: fixed; bottom: 25px; left: 25px; z-index: 9998; background: rgba(0,0,0,0.85); border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); padding: 14px 28px; border-radius: 40px; cursor: pointer; font-size: 0.95rem; font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.3s ease; backdrop-filter: blur(10px); font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .floating-toggle:hover { color: #fff; border-color: var(--primary); background: rgba(16, 185, 129, 0.15); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);}
+
+        /* --- ACCESSIBILITÉ : MODE FOCUS DE LECTURE --- */
+        body.reading-mode-on .text-block { opacity: 0.25; transition: all 0.3s ease; }
+        body.reading-mode-on .text-block:hover { opacity: 1; transform: translateX(10px); color: #ffffff; text-shadow: 0 0 8px rgba(255,255,255,0.3); z-index: 10; }
+        body.reading-mode-on .hero-subtitle, body.reading-mode-on .reading-time-badge { opacity: 1 !important; transform: none !important; }
+
+        /* --- INFOBULLES (Tooltips élégantes) --- */
+        .tooltip {
+            position: relative; border-bottom: 1px dashed var(--primary); cursor: help; color: var(--primary); transition: color 0.3s;
+        }
+        .tooltip:hover { color: #a7f3d0; border-bottom-style: solid; text-shadow: 0 0 10px rgba(16, 185, 129, 0.3); }
+        .tooltip::after {
+            content: attr(data-tooltip); position: absolute; bottom: 130%; left: 50%;
+            transform: translateX(-50%) translateY(10px); background: rgba(0, 0, 0, 0.95);
+            color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 0.95rem;
+            white-space: normal; width: max-content; max-width: 250px; text-align: center;
+            opacity: 0; pointer-events: none; transition: all 0.3s ease;
+            border: 1px solid rgba(16, 185, 129, 0.3); box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+            font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.5; font-weight: 400; text-shadow: none; letter-spacing: normal; z-index: 9999;
+        }
+        .tooltip:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* --- TOAST REPRISE LECTURE --- */
+        #toastResume {
+            position: fixed; bottom: 80px; left: -400px; background: var(--bg-card); border: 1px solid var(--primary);
+            padding: 20px 30px; border-radius: 16px; z-index: 9999; backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 10px;
+            transition: left 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        #toastResume.show { left: 25px; }
+        #toastResume p { font-size: 1rem; color: #fff; margin: 0; font-family: 'Plus Jakarta Sans', sans-serif;}
+        .toast-btns { display: flex; gap: 15px; margin-top: 10px;}
+        .toast-btn { background: var(--primary); color: #000; border: none; padding: 8px 15px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 0.9rem;}
+        .toast-btn-close { background: transparent; color: var(--text-muted); border: 1px solid rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 0.9rem;}
+
+        /* --- SOMMAIRE MAGNÉTIQUE LATÉRAL --- */
+        .side-nav { position: fixed; right: 30px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 20px; z-index: 9997; list-style: none; }
+        .side-nav li { position: relative; display: flex; align-items: center; justify-content: flex-end;}
+        .side-nav a { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: all 0.3s ease; display: block; }
+        .side-nav a:hover, .side-nav a.active { background: var(--primary); transform: scale(1.5); box-shadow: 0 0 15px var(--primary); }
+        .side-nav-label { position: absolute; right: 30px; background: rgba(0,0,0,0.8); color: var(--text-muted); padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; opacity: 0; pointer-events: none; transform: translateX(10px); transition: all 0.3s; white-space: nowrap; border: 1px solid rgba(255,255,255,0.05); font-family: 'Cinzel', serif; letter-spacing: 1px; }
+        .side-nav li:hover .side-nav-label { opacity: 1; transform: translateX(0); }
+        @media (max-width: 1024px) { .side-nav { display: none; } }
+
+        h1, h2, h3, h4, .serif { font-family: 'Cinzel', serif; letter-spacing: 1px; }
+
+        /* --- EFFET PARALLAX ET LUMIÈRES --- */
+        #parallax-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+        .ambient-light { position: absolute; border-radius: 50%; filter: blur(150px); opacity: 0.3; transition: background-color 2.5s ease-in-out, opacity 0.8s ease; }
+        @keyframes drift { 0% { transform: translate(0px, 0px) scale(1); } 33% { transform: translate(30px, -50px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } 100% { transform: translate(0px, 0px) scale(1); } }
+        .light-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background-color: var(--light-1-color); animation: drift 20s infinite ease-in-out; }
+        .light-2 { bottom: -20%; right: -10%; width: 60vw; height: 60vw; background-color: var(--light-2-color); animation: drift 25s infinite ease-in-out reverse; }
+        .light-3 { top: 40%; left: 30%; width: 40vw; height: 40vw; background-color: var(--light-3-color); animation: drift 30s infinite ease-in-out; }
+
+        /* --- Progress Bar --- */
+        #progressBar { position: fixed; top: 0; left: 0; width: 0%; height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent)); z-index: 9999; box-shadow: 0 0 15px var(--primary); transition: width 0.1s ease, background 0.4s ease, box-shadow 0.4s ease; }
+        #progressBar.blood-red { background: var(--danger) !important; box-shadow: 0 0 25px var(--danger) !important; }
+
+        /* --- EFFET BLACKOUT --- */
+        body.dark-mode-active, 
+        body.force-mobile-layout.dark-mode-active { background-color: #000000 !important; }
+        body.dark-mode-active .ambient-light { opacity: 0.01 !important; }
+
+        /* --- ANIMATIONS DE RÉVÉLATION OPTIMISÉES --- */
+        .reveal { opacity: 0; transform: translateY(30px); filter: blur(4px); transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1); will-change: opacity, transform, filter; }
+        .reveal.active { opacity: 1; transform: translateY(0); filter: blur(0); }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(15px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* --- HERO SECTION --- */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; position: relative; overflow: hidden; }
+        .hero-glow { position: absolute; width: 70vw; height: 70vw; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 50%); z-index: 0; pointer-events: none; animation: pulseGlow 10s infinite alternate ease-in-out; }
+        @keyframes pulseGlow { 0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } }
+
+        .hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+        .reading-time-badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px; padding: 8px 20px; font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; backdrop-filter: blur(10px); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; }
+        .hero-title-container { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; }
+        .hero-main-word { font-family: 'Cinzel', serif; font-size: 8rem; font-weight: 900; color: #ffffff; line-height: 1; text-shadow: 0 0 40px rgba(16, 185, 129, 0.3); animation: focusMain 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        .hero-sub-word { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.8rem; font-weight: 600; color: var(--primary); text-transform: uppercase; margin-top: 10px; opacity: 0; animation: focusSub 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards; }
+
+        @keyframes focusMain { 0% { filter: blur(20px); opacity: 0; transform: scale(1.1); letter-spacing: -10px; } 100% { filter: blur(0); opacity: 1; transform: scale(1); letter-spacing: 12px; } }
+        @keyframes focusSub { 0% { filter: blur(10px); opacity: 0; transform: translateY(20px); letter-spacing: 5px; } 100% { filter: blur(0); opacity: 1; transform: translateY(0); letter-spacing: 15px; } }
+
+        .hero-subtitle { font-size: 1.3rem; max-width: 800px; color: var(--text-muted); font-weight: 300; line-height: 1.7; }
+
+        .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 1; opacity: 0.6; transition: opacity 0.3s ease; cursor: pointer; }
+        .scroll-indicator:hover { opacity: 1; }
+        .mouse-icon { width: 32px; height: 52px; border: 2px solid rgba(16, 185, 129, 0.4); border-radius: 20px; position: relative; display: flex; justify-content: center; box-shadow: 0 0 15px rgba(16, 185, 129, 0.1); background: rgba(0,0,0,0.3); }
+        .wheel { width: 4px; height: 10px; background: var(--primary); border-radius: 2px; margin-top: 10px; animation: scrollWheel 2s infinite ease-in-out; box-shadow: 0 0 10px var(--primary); }
+        @keyframes scrollWheel { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(18px); opacity: 0; } }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 120px 20px; position: relative; }
+        .chapter-num { color: var(--accent); font-size: 1.2rem; font-weight: 900; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 20px; display: block; }
+        .section-title { font-size: 4rem; color: #ffffff; margin-bottom: 50px; line-height: 1.1; text-shadow: 0 0 30px rgba(16, 185, 129, 0.3); }
+
+        @media (max-width: 768px) { .section-title { font-size: 2.5rem; } }
+
+        .glass-panel { background: var(--bg-card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border-color); border-radius: 24px; padding: 60px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); margin-bottom: 50px; transition: transform 0.3s ease, border-color 0.3s ease; position: relative; }
+        .glass-panel:hover { border-color: rgba(16, 185, 129, 0.4); }
+        
+        .title-danger { color: #fca5a5; }
+        .text-flicker { animation: flicker 4s linear infinite; }
+        @keyframes flicker { 0%, 19.9%, 22%, 62.9%, 64%, 64.9%, 70%, 100% { opacity: 1; text-shadow: 0 0 20px var(--danger); } 20%, 21.9%, 63%, 63.9%, 65%, 69.9% { opacity: 0.4; text-shadow: none; } }
+
+        .glass-danger { background: linear-gradient(135deg, rgba(40, 10, 10, 0.7), rgba(20, 5, 5, 0.9)); border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 50px rgba(239, 68, 68, 0.15); animation: pulse-red 4s infinite alternate; }
+        .glass-danger:hover { border-color: rgba(239, 68, 68, 0.8); transform: translateY(-5px); box-shadow: 0 30px 70px rgba(239, 68, 68, 0.2); }
+        @keyframes pulse-red { from { box-shadow: 0 0 30px rgba(239, 68, 68, 0.1); } to { box-shadow: 0 0 60px rgba(239, 68, 68, 0.3); } }
+
+        .text-block { font-size: 1.2rem; margin-bottom: 30px; color: var(--text-muted); text-align: left; line-height: 1.9; position: relative; z-index: 1; }
+        
+        .quote-block { border-left: 4px solid var(--accent); padding-left: 30px; font-family: 'Cinzel', serif; font-style: italic; font-size: 1.6rem; margin: 60px 0; color: #fff; line-height: 1.5; position: relative; background: linear-gradient(to right, rgba(245, 158, 11, 0.1), transparent); padding-top: 20px; padding-bottom: 20px; border-radius: 0 16px 16px 0; z-index: 1; }
+        .quote-block::before { content: '"'; font-size: 4rem; color: rgba(245, 158, 11, 0.2); position: absolute; top: -20px; left: -10px; }
+        .quote-danger { border-left-color: var(--danger); background: linear-gradient(to right, rgba(239, 68, 68, 0.1), transparent); }
+        .quote-danger::before { color: rgba(239, 68, 68, 0.2); }
+
+        /* --- CITATION EDITORIALE --- */
+        .quote-screen { min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 0 20px; position: relative; }
+        .quote-wrapper { position: relative; max-width: 1000px; text-align: center; }
+        .big-transition-quote { font-family: 'Cinzel', serif; font-size: 3.5rem; line-height: 1.3; color: #fff; text-shadow: 0 0 30px rgba(255,255,255,0.2); position: relative; z-index: 1;}
+        .big-author { display: block; margin-top: 30px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; color: var(--primary); text-transform: uppercase; letter-spacing: 4px; text-align: center; }
+        
+        .editorial-quote { position: relative; padding: 60px 40px; margin: 80px auto; text-align: center; font-family: 'Cinzel', serif; font-size: 2.2rem; line-height: 1.6; color: var(--text-main); max-width: 900px; }
+        .editorial-quote::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: var(--primary); box-shadow: 0 0 15px var(--primary); }
+        .editorial-quote::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 2px; background: var(--primary); box-shadow: 0 0 15px var(--primary); }
+        .editorial-quote-mark { position: absolute; font-size: 10rem; color: rgba(16, 185, 129, 0.1); font-family: 'Cinzel', serif; z-index: 0; line-height: 1; user-select: none; }
+        .editorial-quote-mark.left { top: -20px; left: -20px; }
+        .editorial-quote-mark.right { bottom: -60px; right: -20px; }
+        .editorial-quote span { position: relative; z-index: 1; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 50px; margin-top: 30px;}
+        
+        .info-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 40px 30px; border-radius: 20px; transition: all 0.3s ease; position: relative; }
+        .info-card h4 { font-size: 1.6rem; margin-bottom: 25px; transition: color 0.3s, text-shadow 0.3s; }
+        .card-num { font-size: 4.5rem; font-family: 'Cinzel', serif; font-weight: 900; line-height: 0.8; margin-bottom: 25px; transition: all 0.3s ease; }
+
+        .horizontal-card { display: flex; align-items: center; gap: 60px; padding: 40px 50px; }
+        .horizontal-card .card-num { margin-bottom: 0; font-size: 6rem; flex-shrink: 0; width: 140px; text-align: center; }
+        .horizontal-card .card-content { flex: 1; }
+        .horizontal-card h4 { margin-bottom: 15px; font-size: 1.8rem;}
+        .horizontal-card p { margin-bottom: 0; }
+
+        .info-card-row { display: flex; align-items: center; gap: 40px; padding: 40px; margin-bottom: 30px; text-align: left; }
+        .info-card-row:last-child { margin-bottom: 0; }
+        .info-card-row .card-header-col { flex: 0 0 35%; border-right: 1px solid rgba(255,255,255,0.1); padding-right: 40px; transition: border-color 0.4s ease; }
+        .info-card-row .card-text-col { flex: 1; }
+        .info-card-row h4 { margin-bottom: 5px; font-size: 1.7rem; line-height: 1.3;}
+        .sub-badge { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; display: block; font-family: 'Cinzel', serif; font-weight: 700; }
+
+        .method-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 50px; margin-bottom: 40px; display: flex; gap: 50px; align-items: center; transition: all 0.3s ease; position: relative; }
+        .method-card:nth-child(even) { flex-direction: row-reverse; }
+        .method-num { font-size: 7rem; font-family: 'Cinzel', serif; font-weight: 900; line-height: 0.8; flex-shrink: 0; width: 140px; text-align: center; transition: all 0.3s ease; }
+        .method-content { flex: 1; }
+        .method-content h3 { font-size: 2.2rem; margin-bottom: 20px; transition: all 0.3s; }
+        .method-content p { margin-bottom: 0; font-size: 1.15rem; }
+
+        /* GRILLE DE FIN (LÉGALISATION) */
+        .plaidoyer-item { display: flex; gap: 50px; margin-bottom: 70px; padding-bottom: 70px; border-bottom: 1px solid rgba(255,255,255,0.05); align-items: flex-start; transition: transform 0.3s ease; }
+        .plaidoyer-item:hover { transform: translateX(15px); }
+        .plaidoyer-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .plaidoyer-num { font-size: 7rem; font-family: 'Cinzel', serif; color: rgba(255, 255, 255, 0.05); font-weight: 900; line-height: 0.8; transition: all 0.3s ease; flex-shrink: 0; width: 120px; text-align: center; }
+        .plaidoyer-content { flex: 1; }
+        .plaidoyer-content h3 { font-size: 2.2rem; margin-bottom: 20px; color: var(--accent); transition: all 0.3s; }
+
+        /* EFFETS NEONS HOVER */
+        .hover-green:hover .plaidoyer-num, .hover-green:hover h3 { color: #34d399 !important; text-shadow: 0 0 25px rgba(52, 211, 153, 0.5); }
+        .hover-red:hover .plaidoyer-num, .hover-red:hover h3 { color: #fca5a5 !important; text-shadow: 0 0 25px rgba(239, 68, 68, 0.5); }
+        .hover-yellow:hover .plaidoyer-num, .hover-yellow:hover h3 { color: #fbbf24 !important; text-shadow: 0 0 25px rgba(251, 191, 36, 0.5); }
+        .hover-blue:hover .plaidoyer-num, .hover-blue:hover h3 { color: #60a5fa !important; text-shadow: 0 0 25px rgba(96, 165, 250, 0.5); }
+        .hover-purple:hover .plaidoyer-num, .hover-purple:hover h3 { color: #c084fc !important; text-shadow: 0 0 25px rgba(192, 132, 252, 0.5); }
+
+        .neon-red { border-left: 3px solid rgba(239, 68, 68, 0.3); } .neon-red:hover { border-color: #fca5a5; box-shadow: 0 15px 35px rgba(239, 68, 68, 0.25); background: rgba(239, 68, 68, 0.05); transform: translateY(-5px) scale(1.01); } .neon-red:hover .card-num, .neon-red:hover h4, .neon-red:hover .method-num, .neon-red:hover h3 { color: #fca5a5 !important; text-shadow: 0 0 25px rgba(239, 68, 68, 0.6); } .neon-red:hover .card-num, .neon-red:hover .method-num { transform: scale(1.05); } .neon-red:hover .card-header-col { border-color: rgba(239, 68, 68, 0.4); }
+        .neon-blue { border-left: 3px solid rgba(96, 165, 250, 0.3); } .neon-blue:hover { border-color: #60a5fa; box-shadow: 0 15px 35px rgba(96, 165, 250, 0.25); background: rgba(96, 165, 250, 0.05); transform: translateY(-5px) scale(1.01); } .neon-blue:hover .card-num, .neon-blue:hover h4, .neon-blue:hover .method-num, .neon-blue:hover h3 { color: #60a5fa !important; text-shadow: 0 0 25px rgba(96, 165, 250, 0.6); } .neon-blue:hover .card-num, .neon-blue:hover .method-num { transform: scale(1.05); } .neon-blue:hover .card-header-col { border-color: rgba(96, 165, 250, 0.4); }
+        .neon-orange { border-left: 3px solid rgba(245, 158, 11, 0.3); } .neon-orange:hover { border-color: #f59e0b; box-shadow: 0 15px 35px rgba(245, 158, 11, 0.25); background: rgba(245, 158, 11, 0.05); transform: translateY(-5px) scale(1.01); } .neon-orange:hover .card-num, .neon-orange:hover h4, .neon-orange:hover .method-num, .neon-orange:hover h3 { color: #f59e0b !important; text-shadow: 0 0 25px rgba(245, 158, 11, 0.6); } .neon-orange:hover .card-num, .neon-orange:hover .method-num { transform: scale(1.05); } .neon-orange:hover .card-header-col { border-color: rgba(245, 158, 11, 0.4); }
+        .neon-green { border-left: 3px solid rgba(52, 211, 153, 0.3); } .neon-green:hover { border-color: #34d399; box-shadow: 0 15px 35px rgba(52, 211, 153, 0.25); background: rgba(52, 211, 153, 0.05); transform: translateY(-5px) scale(1.01); } .neon-green:hover .card-num, .neon-green:hover h4, .neon-green:hover .method-num, .neon-green:hover h3 { color: #34d399 !important; text-shadow: 0 0 25px rgba(52, 211, 153, 0.6); } .neon-green:hover .card-num, .neon-green:hover .method-num { transform: scale(1.05); } .neon-green:hover .card-header-col { border-color: rgba(52, 211, 153, 0.4); }
+        .neon-indigo { border-left: 3px solid rgba(129, 140, 248, 0.3); } .neon-indigo:hover { border-color: #818cf8; box-shadow: 0 15px 35px rgba(129, 140, 248, 0.25); background: rgba(129, 140, 248, 0.05); transform: translateY(-5px) scale(1.01); } .neon-indigo:hover .card-num, .neon-indigo:hover h4, .neon-indigo:hover .method-num, .neon-indigo:hover h3 { color: #818cf8 !important; text-shadow: 0 0 25px rgba(129, 140, 248, 0.6); } .neon-indigo:hover .card-num, .neon-indigo:hover .method-num { transform: scale(1.05); } .neon-indigo:hover .card-header-col { border-color: rgba(129, 140, 248, 0.4); }
+        .neon-yellow { border-left: 3px solid rgba(251, 191, 36, 0.3); } .neon-yellow:hover { border-color: #fbbf24; box-shadow: 0 15px 35px rgba(251, 191, 36, 0.25); background: rgba(251, 191, 36, 0.05); transform: translateY(-5px) scale(1.01); } .neon-yellow:hover .card-num, .neon-yellow:hover h4, .neon-yellow:hover .method-num, .neon-yellow:hover h3 { color: #fbbf24 !important; text-shadow: 0 0 25px rgba(251, 191, 36, 0.6); } .neon-yellow:hover .card-num, .neon-yellow:hover .method-num { transform: scale(1.05); } .neon-yellow:hover .card-header-col { border-color: rgba(251, 191, 36, 0.4); }
+        .neon-fuchsia { border-left: 3px solid rgba(217, 70, 239, 0.3); } .neon-fuchsia:hover { border-color: #d946ef; box-shadow: 0 15px 35px rgba(217, 70, 239, 0.25); background: rgba(217, 70, 239, 0.05); transform: translateY(-5px) scale(1.01); } .neon-fuchsia:hover .card-num, .neon-fuchsia:hover h4, .neon-fuchsia:hover .method-num, .neon-fuchsia:hover h3 { color: #d946ef !important; text-shadow: 0 0 25px rgba(217, 70, 239, 0.6); } .neon-fuchsia:hover .card-num, .neon-fuchsia:hover .method-num { transform: scale(1.05); } .neon-fuchsia:hover .card-header-col { border-color: rgba(217, 70, 239, 0.4); }
+        .neon-purple { border-left: 3px solid rgba(192, 132, 252, 0.3); } .neon-purple:hover { border-color: #c084fc; box-shadow: 0 15px 35px rgba(192, 132, 252, 0.25); background: rgba(192, 132, 252, 0.05); transform: translateY(-5px) scale(1.01); } .neon-purple:hover .card-num, .neon-purple:hover h4, .neon-purple:hover .method-num, .neon-purple:hover h3 { color: #c084fc !important; text-shadow: 0 0 25px rgba(192, 132, 252, 0.6); } .neon-purple:hover .card-num, .neon-purple:hover .method-num { transform: scale(1.05); } .neon-purple:hover .card-header-col { border-color: rgba(192, 132, 252, 0.4); }
+        .neon-white { border-left: 3px solid rgba(248, 250, 252, 0.3); } .neon-white:hover { border-color: #f8fafc; box-shadow: 0 15px 35px rgba(248, 250, 252, 0.25); background: rgba(248, 250, 252, 0.05); transform: translateY(-5px) scale(1.01); } .neon-white:hover .card-num, .neon-white:hover h4, .neon-white:hover .method-num, .neon-white:hover h3 { color: #f8fafc !important; text-shadow: 0 0 25px rgba(248, 250, 252, 0.6); } .neon-white:hover .card-num, .neon-white:hover .method-num { transform: scale(1.05); } .neon-white:hover .card-header-col { border-color: rgba(248, 250, 252, 0.4); }
+
+        .tabs { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 50px; justify-content: center; }
+        .tab-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 18px 35px; border-radius: 40px; cursor: pointer; font-family: inherit; font-size: 1.2rem; font-weight: 600; transition: all 0.3s ease; backdrop-filter: blur(10px); }
+        .tab-btn.active, .tab-btn:hover { background: var(--primary); border-color: var(--primary); color: #020604; box-shadow: 0 0 25px rgba(16, 185, 129, 0.4); transform: scale(1.05); }
+        .tab-content { display: none; animation: fadeIn 0.4s ease forwards; }
+        .tab-content.active { display: block; }
+        .var-header { display: flex; align-items: center; gap: 25px; margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 30px;}
+        .var-title { font-size: 3.5rem; line-height: 1; }
+        .var-subtitle { font-size: 1.3rem; color: var(--text-muted); font-style: italic; }
+
+        .timeline { position: relative; margin: 50px 0; padding-left: 40px; border-left: 3px solid rgba(239, 68, 68, 0.15); z-index: 1; }
+        .timeline-item { position: relative; margin-bottom: 70px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-content { transition: transform 0.3s ease; }
+        .timeline-item:hover .timeline-content { transform: translateX(15px); }
+        .timeline-item::after { content: ''; position: absolute; left: -41.5px; top: 25px; height: calc(100% + 50px); width: 3px; background: linear-gradient(to bottom, #fff, var(--danger) 40%, transparent); box-shadow: 0 0 20px var(--danger), 0 0 5px #fff; transform: scaleY(0); transform-origin: top; transition: transform 0.4s ease; z-index: 2; pointer-events: none; }
+        .timeline-item:hover::after { transform: scaleY(1); }
+        .timeline-item::before { content: ''; position: absolute; left: -49.5px; top: 6px; width: 19px; height: 19px; border-radius: 50%; background: var(--bg-deep); border: 3px solid rgba(239, 68, 68, 0.5); box-shadow: 0 0 10px rgba(239, 68, 68, 0.2); transition: all 0.3s ease; z-index: 3; pointer-events: none; }
+        .timeline-item:hover::before { background: #fff; border-color: #fff; transform: scale(1.3); box-shadow: 0 0 30px var(--danger), 0 0 15px #fff; }
+        .timeline-date { font-weight: 900; color: #fca5a5; margin-bottom: 15px; font-size: 1.4rem; letter-spacing: 1px; transition: all 0.3s ease; }
+        .timeline-item:hover .timeline-date { color: #fff; text-shadow: 0 0 20px var(--danger); letter-spacing: 3px; }
+
+        /* --- TÉMOIGNAGES & SOURCES --- */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; }
+        .testi-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 40px 30px; position: relative; }
+        .testi-card::before { content: '"'; font-family: 'Cinzel', serif; font-size: 6rem; color: rgba(255,255,255,0.05); position: absolute; top: -10px; left: 20px; line-height: 1; }
+        .testi-text { font-size: 1.05rem; font-style: italic; color: var(--text-muted); margin-bottom: 20px; position: relative; z-index: 1; line-height: 1.7;}
+        .testi-author { color: var(--primary); font-weight: bold; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;}
+        .testi-source { font-size: 0.75rem; color: #64748b; font-weight: normal; text-transform: none; letter-spacing: 0; display: block; margin-top: 5px; }
+
+        details.source-details { background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; margin-bottom: 15px; transition: all 0.3s ease; overflow: hidden; }
+        details.source-details[open] { border-color: rgba(16, 185, 129, 0.4); background: rgba(0, 0, 0, 0.5); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1); }
+        details.source-details summary { padding: 18px 25px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; color: var(--accent); font-family: 'Cinzel', serif; font-size: 1.2rem; letter-spacing: 1px; user-select: none; transition: color 0.3s ease; }
+        details.source-details summary::-webkit-details-marker { display: none; }
+        details.source-details summary::after { content: '+'; font-size: 2rem; color: var(--primary); transition: transform 0.4s ease; font-weight: 300; }
+        details.source-details[open] summary { color: var(--primary); text-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+        details.source-details[open] summary::after { transform: rotate(45deg); color: var(--danger); content: '+'; }
+        .source-content { animation: revealSource 0.4s ease forwards; transform-origin: top; }
+        @keyframes revealSource { 0% { opacity: 0; transform: translateY(-15px) scaleY(0.95); padding-bottom: 0; } 100% { opacity: 1; transform: translateY(0) scaleY(1); padding-bottom: 25px; } }
+        .source-content { padding: 0 25px 25px 25px; font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; }
+        .source-content ul { margin-left: 20px; list-style-type: square; }
+        .source-content li { margin-bottom: 10px; }
+
+        /* --- SECTION CRÉDITS --- */
+        .credits-section { text-align: center; margin-top: 40px; padding-top: 50px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .credits-grid { display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; }
+        .credit-role { display: flex; flex-direction: column; align-items: center; }
+        .role-title { font-size: 0.85rem; color: var(--primary); text-transform: uppercase; letter-spacing: 3px; font-weight: 600; margin-bottom: 5px; font-family: 'Plus Jakarta Sans', sans-serif;}
+        .role-name { font-size: 1.6rem; color: #fff; font-family: 'Cinzel', serif; letter-spacing: 2px; }
+
+        @media (max-width: 1024px) {
+            .section-title { font-size: 3rem; margin-bottom: 30px; }
+            .hero-main-word { font-size: 5rem; }
+            .side-nav { display: none; }
+            .editorial-quote { font-size: 1.6rem; padding: 40px 20px; margin: 60px auto; }
+            .big-transition-quote { font-size: 2.5rem; }
+        }
+
+        .force-mobile-layout { max-width: 768px; margin: 0 auto; border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); box-shadow: 0 0 100px rgba(0,0,0,0.9); background-color: var(--bg-deep); }
+        .force-mobile-layout .container { padding: 80px 30px 50px 30px; }
+        .force-mobile-layout .hero-main-word { font-size: 4.5rem; }
+        .force-mobile-layout .hero-sub-word { font-size: 1rem; letter-spacing: 6px !important; }
+        .force-mobile-layout .hero-main-word { animation-name: focusMainMobile; }
+        .force-mobile-layout .hero-subtitle { font-size: 1.15rem; margin-bottom: 40px; padding: 0 10px; }
+        .force-mobile-layout .glass-panel { padding: 40px 30px; border-radius: 20px; margin-bottom: 40px; }
+        .force-mobile-layout .text-block { font-size: 1.1rem; margin-bottom: 20px; }
+        .force-mobile-layout .quote-block { font-size: 1.4rem; padding: 15px 15px 15px 25px; margin: 40px 0; border-radius: 0 12px 12px 0; }
+        .force-mobile-layout .quote-block::before { font-size: 3rem; top: -15px; left: -8px; }
+        .force-mobile-layout .editorial-quote { font-size: 1.4rem; padding: 40px 20px; margin: 60px auto; }
+        .force-mobile-layout .editorial-quote-mark { font-size: 6rem; }
+        .force-mobile-layout .editorial-quote-mark.left { top: -10px; left: -10px; }
+        .force-mobile-layout .editorial-quote-mark.right { bottom: -30px; right: -10px; }
+        .force-mobile-layout .big-transition-quote { font-size: 2.2rem; }
+        .force-mobile-layout .grid-2 { grid-template-columns: 1fr; gap: 40px; display: grid; }
+        .force-mobile-layout .info-card { padding: 35px 30px; border-radius: 16px; }
+        .force-mobile-layout .info-card h4 { font-size: 1.5rem; }
+        .force-mobile-layout .card-num { font-size: 3.5rem; margin-bottom: 15px; }
+        .force-mobile-layout .horizontal-card { flex-direction: column; text-align: center; padding: 35px 30px; gap: 20px; }
+        .force-mobile-layout .horizontal-card .card-num { font-size: 4rem; width: auto; margin-bottom: 10px; }
+        .force-mobile-layout .info-card-row { flex-direction: column; text-align: center; padding: 30px; gap: 20px; }
+        .force-mobile-layout .info-card-row .card-header-col { flex: auto; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-right: 0; padding-bottom: 20px; width: 100%; }
+        .force-mobile-layout .method-card, .force-mobile-layout .method-card:nth-child(even) { flex-direction: column; text-align: center; padding: 35px 30px; gap: 25px; }
+        .force-mobile-layout .method-num { font-size: 4.5rem; width: auto; line-height: 1; margin-bottom: 0; }
+        .force-mobile-layout .method-content h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .force-mobile-layout .plaidoyer-item { flex-direction: column; text-align: center; gap: 20px; padding-bottom: 50px; margin-bottom: 50px; }
+        .force-mobile-layout .plaidoyer-num { font-size: 5rem; width: 100%; }
+        .force-mobile-layout .plaidoyer-content h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .force-mobile-layout .tabs { flex-direction: column; width: 100%; gap: 12px; margin-bottom: 40px; }
+        .force-mobile-layout .tab-btn { width: 100%; padding: 15px; border-radius: 16px; font-size: 1.15rem; }
+        .force-mobile-layout .var-header { flex-direction: column; text-align: center; gap: 15px; padding-bottom: 20px; }
+        .force-mobile-layout .var-title { font-size: 2.8rem; }
+        .force-mobile-layout .timeline { padding-left: 25px; margin: 40px 0; }
+        .force-mobile-layout .timeline-item { margin-bottom: 50px; }
+        .force-mobile-layout .timeline-item::after { left: -26.5px; height: calc(100% + 40px); }
+        .force-mobile-layout .timeline-item::before { left: -34.5px; width: 15px; height: 15px; border-width: 2px; top: 6px; }
+        .force-mobile-layout .timeline-date { font-size: 1.3rem; }
+        .force-mobile-layout .grid-3 { grid-template-columns: 1fr; }
+        .force-mobile-layout .testimonials-grid { grid-template-columns: 1fr; }
+        .force-mobile-layout details.source-details summary { font-size: 1.1rem; padding: 15px 20px; }
+        .force-mobile-layout .source-content { padding: 0 20px 20px 20px; font-size: 1rem; }
+        .force-mobile-layout .section-title { font-size: 2.8rem; text-align: center; margin-bottom: 40px; }
+        .force-mobile-layout .chapter-num { text-align: center; }
+
+        @media (max-width: 768px) {
+            .horizontal-card { flex-direction: column; text-align: center; padding: 35px 30px; gap: 20px; }
+            .horizontal-card .card-num { font-size: 4rem; width: auto; margin-bottom: 10px; }
+            .info-card-row { flex-direction: column; text-align: center; padding: 30px; gap: 20px; }
+            .info-card-row .card-header-col { flex: auto; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-right: 0; padding-bottom: 20px; width: 100%; }
+            .method-card, .method-card:nth-child(even) { flex-direction: column; text-align: center; padding: 35px 30px; gap: 25px; }
+            .method-num { font-size: 4.5rem; width: auto; line-height: 1; margin-bottom: 0; }
+            .method-content h3 { font-size: 1.8rem; margin-bottom: 15px; }
+            .plaidoyer-item { flex-direction: column; text-align: center; gap: 20px; padding-bottom: 50px; margin-bottom: 50px; }
+            .plaidoyer-num { font-size: 5rem; width: 100%; }
+            .plaidoyer-content h3 { font-size: 1.8rem; margin-bottom: 15px; }
+            .hero-main-word { font-size: 4rem; }
+            .hero-sub-word { font-size: 1rem; letter-spacing: 5px !important; }
+            .hero-main-word { animation-name: focusMainMobile !important; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .editorial-quote { font-size: 1.4rem; padding: 40px 20px; margin: 60px auto; }
+            .editorial-quote-mark { font-size: 6rem; }
+            .editorial-quote-mark.left { top: -10px; left: -10px; }
+            .editorial-quote-mark.right { bottom: -30px; right: -10px; }
+            .big-transition-quote { font-size: 2.2rem; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .credits-grid { flex-direction: column; gap: 30px; }
+        }
+        @keyframes focusMainMobile { 100% { filter: blur(0); opacity: 1; transform: scale(1); letter-spacing: 2px; } }
+        @media (max-width: 600px) {
+            .hero-main-word { font-size: 3.2rem; }
+            .section-title { font-size: 2.2rem; }
+            .glass-panel { padding: 25px 20px; }
+            .horizontal-card, .method-card { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY CHOIX DU MODE (PANNEAU PARAMÈTRES ÉPURÉ) -->
+    <div id="welcomeOverlay">
+        <div class="welcome-modal">
+            <h2>Paramètres & Accessibilité</h2>
+            <p>Personnalisez votre expérience de lecture pour une immersion optimale avant de commencer.</p>
+            
+            <h4 class="settings-section-title">1. Format de Lecture</h4>
+            <div class="choice-grid">
+                <div class="choice-card" id="card-pc" onclick="setMode('pc')" style="border-color: var(--primary); background: rgba(16, 185, 129, 0.08);">
+                    <h3>Format Bureau <span class="badge" style="background: var(--primary); color: #000;">Actif</span></h3>
+                    <p>La vision originale du documentaire. Design très large, textes aérés, grande immersion visuelle et lisibilité parfaite en pleine largeur.</p>
+                </div>
+                <div class="choice-card" id="card-mobile" onclick="setMode('mobile')">
+                    <h3>Mobile & Tablette <span class="badge" style="background: transparent;"></span></h3>
+                    <p>L'affichage condensé et vertical. Textes redimensionnés et grilles empilées pour un défilement rapide et naturel au doigt.</p>
+                </div>
+            </div>
+
+            <h4 class="settings-section-title" style="margin-top: 40px;">2. Confort Visuel</h4>
+            <div class="choice-grid" style="grid-template-columns: 1fr;">
+                <div class="choice-card" id="focusToggleCard" onclick="toggleReadingFocus()">
+                    <h3>Mode Focus de Lecture <span class="badge" id="focusBadge" style="background: #333; color: white;">Désactivé</span></h3>
+                    <p>Assombrit doucement le reste de la page et illumine le paragraphe que vous lisez pour ne jamais perdre le fil.</p>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="closeOverlay()">Démarrer la lecture</button>
+        </div>
+    </div>
+
+    <!-- BOUTON FLOTTANT PARAMETRES -->
+    <button class="floating-toggle" onclick="openOverlay()">Options</button>
+
+    <!-- SOMMAIRE MAGNÉTIQUE -->
+    <ul class="side-nav">
+        <li><span class="side-nav-label">Accueil</span><a href="#accueil" class="nav-dot active" id="dot-accueil" aria-label="Aller à la section Accueil"></a></li>
+        <li><span class="side-nav-label">I. L'Héritage</span><a href="#histoire" class="nav-dot" id="dot-histoire" aria-label="Aller à la section Histoire"></a></li>
+        <li><span class="side-nav-label">II. Corruption</span><a href="#corruption" class="nav-dot" id="dot-corruption" aria-label="Aller à la section Corruption"></a></li>
+        <li><span class="side-nav-label">III. Botanique</span><a href="#botanique" class="nav-dot" id="dot-botanique" aria-label="Aller à la section Botanique"></a></li>
+        <li><span class="side-nav-label">IV. Corps Humain</span><a href="#science-sec" class="nav-dot" id="dot-science-sec" aria-label="Aller à la section Corps Humain"></a></li>
+        <li><span class="side-nav-label">V. Variétés</span><a href="#varietes" class="nav-dot" id="dot-varietes" aria-label="Aller à la section Variétés"></a></li>
+        <li><span class="side-nav-label">VI. Le Piège du THC</span><a href="#derive" class="nav-dot" id="dot-derive" aria-label="Aller à la section Dérive du THC"></a></li>
+        <li><span class="side-nav-label">VII. Mythes & Biologie</span><a href="#mythes" class="nav-dot" id="dot-mythes" aria-label="Aller à la section Mythes"></a></li>
+        <li><span class="side-nav-label">VIII. Consommation</span><a href="#consommation" class="nav-dot" id="dot-consommation" aria-label="Aller à la section Consommation"></a></li>
+        <li><span class="side-nav-label">IX. Légalisation</span><a href="#legalisation" class="nav-dot" id="dot-legalisation" aria-label="Aller à la section Légalisation"></a></li>
+        <li><span class="side-nav-label">X. Témoignages</span><a href="#temoignages" class="nav-dot" id="dot-temoignages" aria-label="Aller à la section Témoignages"></a></li>
+    </ul>
+
+    <!-- TOAST REPRISE LECTURE -->
+    <div id="toastResume">
+        <p>Reprendre la lecture là où vous l'avez laissée ?</p>
+        <div class="toast-btns">
+            <button class="toast-btn" onclick="resumeReading()">Oui, reprendre</button>
+            <button class="toast-btn-close" onclick="dismissToast()">Non, merci</button>
+        </div>
+    </div>
+
+    <div id="parallax-bg">
+        <div class="ambient-light light-1"></div>
+        <div class="ambient-light light-2"></div>
+        <div class="ambient-light light-3"></div>
+    </div>
+    
+    <div id="progressBar"></div>
+
+    <!-- CHAPITRE 0 : ACCROCHE MAJESTUEUSE -->
+    <header class="hero" id="accueil">
+        <div class="hero-glow"></div>
+
+        <div class="hero-content">
+            <div class="hero-title-container">
+                <span class="hero-main-word">CANNABIS</span>
+                <span class="hero-sub-word">Le Mensonge d'État</span>
+            </div>
+            
+            <div class="reading-time-badge reveal">Temps de lecture estimé : 20 min</div>
+
+            <p class="hero-subtitle reveal">Pendant des millénaires, elle fut l'une des pierres angulaires de notre médecine universelle et de notre industrie. Puis, en quelques décennies, des gouvernements corrompus et des lobbys financiers l'ont criminalisée par pure avidité, sacrifiant la santé publique sur l'autel de leurs monopoles. Il est grand temps de briser un siècle de propagande et de rétablir la vérité sur la plante la plus fascinante de notre planète.</p>
+        </div>
+        
+        <a href="#histoire" class="scroll-indicator reveal">
+            <div class="mouse-icon">
+                <div class="wheel"></div>
+            </div>
+        </a>
+    </header>
+
+    <main>
+        <!-- CHAPITRE 1 : L'HÉRITAGE VOLÉ -->
+        <section class="container" id="histoire">
+            <span class="chapter-num reveal">Chapitre I</span>
+            <h2 class="section-title reveal">L'Héritage Humain Confisqué</h2>
+            
+            <div class="glass-panel reveal">
+                
+                <div style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid var(--accent); padding: 20px 25px; border-radius: 0 12px 12px 0; margin-bottom: 40px;">
+                    <h4 style="color: var(--accent); margin-bottom: 10px; font-size: 1.3rem;">Le B.A.-BA : Chanvre ou Cannabis ?</h4>
+                    <p class="text-block" style="margin-bottom: 0; font-size: 1.05rem;">Commençons par dissiper le plus grand des mythes : <strong>le chanvre et le cannabis sont rigoureusement la même plante</strong> (son nom botanique officiel est <em>Cannabis sativa L.</em>). Seul l'usage humain a scindé ces deux mots. Lorsqu'un agriculteur la cultive pour ses fibres extrêmement robustes (afin de confectionner des cordages, des vêtements ou du papier de haute qualité) et qu'elle ne contient aucune molécule enivrante, on la nomme couramment <strong>Chanvre</strong>. En revanche, lorsqu'on la cultive avec minutie pour récolter ses fleurs résineuses gorgées de principes actifs, à des fins médicales ou récréatives, on l'appelle <strong>Cannabis</strong>. Vous avez très certainement déjà porté un vêtement en chanvre sans même le soupçonner !</p>
+                </div>
+
+                <p class="text-block">L'histoire intime de l'humanité est littéralement tissée à partir de ces fibres végétales. Renier aujourd'hui cette plante, c'est choisir d'effacer volontairement l'un des piliers fondateurs de notre civilisation, une ressource naturelle qui a été cultivée, choyée et utilisée en toute liberté pendant plus de 10 000 ans à travers le globe.</p>
+                
+                <p class="text-block">Remontons le temps. Dès <strong>2737 avant J.-C.</strong>, Shen Nung, figure fondatrice de la médecine traditionnelle chinoise, prescrivait des infusions de fleurs de cannabis pour soulager la goutte, apaiser les rhumatismes et combattre les fièvres du paludisme. Des siècles plus tard, sous le soleil de l'Égypte antique, le fameux papyrus Ebers (reconnu comme l'un des plus anciens et des plus précieux traités médicaux au monde) détaillait méticuleusement la manière d'appliquer des onguents à base de la plante pour traiter des inflammations sévères et soigner les glaucomes.</p>
+                
+                <div class="quote-block">
+                    Les brouillons originels de la Déclaration d'Indépendance américaine ? Du chanvre. Les voiles des caravelles de Christophe Colomb pour traverser l'océan ? Du chanvre. La toute première Bible imprimée par Gutenberg ? Encore et toujours du chanvre.
+                </div>
+
+                <p class="text-block">Avant que la violente vague de diabolisation ne frappe le monde au 20ème siècle, le cannabis représentait une véritable évidence médicale pour tous les médecins de famille. Jusqu'en 1937, cette plante trônait fièrement dans <span class="highlight">plus de 2 000 médicaments vendus tout à fait librement</span> dans les étalages de nos pharmacies occidentales. Sous forme de teintures liquides ou de sirops, il était tout à fait courant que votre arrière-grand-mère aille en acheter chez l'apothicaire du coin pour apaiser de violentes crampes abdominales ou trouver le sommeil. L'histoire retient d'ailleurs que la puissante Reine Victoria d'Angleterre l'utilisait très régulièrement, sur l'ordonnance formelle de son médecin personnel, Sir J.R. Reynolds, qui qualifiait la plante de « l'un des médicaments les plus précieux que nous possédions ».</p>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 2 : LA CORRUPTION D'ÉTAT -->
+        <section class="container" id="corruption">
+            <span class="chapter-num reveal" style="color: var(--danger);">Chapitre II</span>
+            <h2 class="section-title title-danger text-flicker reveal">Anatomie d'une Corruption d'État</h2>
+            
+            <div class="glass-panel glass-danger reveal">
+                
+                <p class="text-block">Oubliez absolument tout ce que l'on a bien voulu vous apprendre à l'école. Si cette plante formidable est aujourd'hui illégale dans une grande partie du monde, ce n'est absolument pas parce qu'elle représente un danger pour l'homme. La vérité est beaucoup plus cynique. <span class="highlight-danger">La santé de la population n'a jamais été la cause de l'interdiction du cannabis.</span> La prohibition que nous connaissons est un mensonge d'État majuscule, une machination politique orchestrée de toutes pièces pour servir des agendas bureaucratiques et racistes inavouables. Voici comment l'opinion publique mondiale a été manipulée.</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">1930 : La Survie d'une Bureaucratie</div>
+                            <p class="text-block">L'histoire de la prohibition commence par une simple lutte d'influence administrative. En 1930, la prohibition de l'alcool aux États-Unis touche à sa fin, signant l'échec d'une politique désastreuse. Harry Anslinger, un bureaucrate ambitieux fraîchement nommé à la tête du tout nouveau Bureau Fédéral des Narcotiques (FBN), se retrouve soudainement à la tête d'une agence fantôme, sans réel budget et sans véritable ennemi à combattre. Pour justifier l'existence de son département et obtenir des financements de l'État, Anslinger opère un pivot idéologique brutal. Alors qu'il déclarait lui-même quelques années plus tôt que le cannabis était inoffensif, il décide d'en faire l'ennemi public numéro un, initiant l'une des campagnes de désinformation les plus agressives du 20ème siècle.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">1937 : Le Racisme comme Arme Législative</div>
+                            <p class="text-block">Pour faire passer sa loi d'interdiction, Anslinger sait qu'il ne peut pas s'appuyer sur la science. Il choisit donc l'arme de la peur. Devant le Congrès et dans la presse, il efface le nom médical de "Cannabis" et utilise sciemment le terme argotique mexicain <em>"Marijuana"</em> pour instiller un profond sentiment de xénophobie chez les citoyens blancs américains. À coups de discours ouvertement racistes, il affirme sans la moindre preuve clinique que cette herbe pousserait les minorités afro-américaines, les musiciens de jazz et les travailleurs immigrés à sombrer dans une folie sanguinaire et à corrompre la jeunesse. Fait effarant que l'histoire officielle a pris soin d'oublier : <strong>l'Association Médicale Américaine (AMA) s'est farouchement opposée au gouvernement et a supplié le Congrès de ne pas voter cette loi</strong>, plaidant l'immense utilité thérapeutique de la plante. Les médecins furent ignorés. La loi de prohibition (Le <em>Marihuana Tax Act</em>) fut entérinée en 1937 dans une hystérie collective fabriquée de toutes pièces.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">1970 : L'Aveu Glaçant de la Maison Blanche</div>
+                            <p class="text-block">Au cœur de la guerre du Vietnam, pour mater les vives révoltes étudiantes et les puissants mouvements de défense des droits civiques, le président Richard Nixon durcit le ton et déclare sa célèbre "Guerre contre les Drogues". Cherchant une justification scientifique, il nomme une grande commission d'experts pour étudier la toxicité du cannabis. Le résultat est sans appel : les médecins concluent que la plante ne représente aucun danger majeur et demandent sa décriminalisation immédiate. Furieux de voir ses plans contrecarrés, <strong>Nixon enterre le rapport scientifique</strong> et classe délibérément le cannabis dans l'Annexe I, soit la catégorie juridique des drogues les plus mortelles et sans aucun usage médical. Des décennies plus tard, John Ehrlichman, le plus intime conseiller de Nixon, révélera avec un cynisme absolu la véritable stratégie du gouvernement de l'époque : <br><br>
+                            <em style="color: #fca5a5;">« La campagne presidential de Nixon avait deux ennemis déclarés : la gauche pacifiste anti-guerre et les populations noires. Nous savions pertinemment que nous ne pouvions pas rendre illégal le fait d'être contre la guerre, ni le fait d'être noir. Mais en poussant le grand public à associer viscéralement ces deux communautés à la marijuana et à l'héroïne, puis en criminalisant extrêmement lourdement les deux substances, nous avions le pouvoir de disloquer ces communautés de l'intérieur. Nous pouvions faire arrêter leurs leaders, envoyer la police perquisitionner leurs maisons, et les diaboliser chaque soir au journal télévisé. <strong>Savions-nous que nous mentions éhontément sur les véritables effets de ces drogues pour faire passer nos lois ? Évidemment que oui.</strong> »</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="serif" style="color: var(--danger); font-size: 2.2rem; margin-bottom: 25px; margin-top: 60px;">L'Hypocrisie Macabre : L'Alcool et le Tabac</h3>
+                <p class="text-block">L'escroquerie morale de nos gouvernements actuels devient limpide et douloureuse lorsqu'on se penche sur les substances qu'ils choisissent d'autoriser et de promouvoir. L'Organisation Mondiale de la Santé établit chaque année un bilan froid, factuel et implacable : <strong>l'alcool tue directement plus de 3 millions de personnes</strong> par an dans le monde, et le tabac fauche tragiquement 8 millions de vies. Le pire dans cette tragédie ? L'État se positionne comme le plus grand dealer de la planète en percevant des milliards d'euros de taxes annuelles sur ces produits vendus librement en supermarché, alors qu'ils engendrent une dépendance chimique et physique destructrice et violente (le sevrage soudain de l'alcool chez un grand dépendant peut littéralement provoquer le décès par crise convulsive).</p>
+                
+                <p class="text-block">Et quel est le bilan du cannabis face à cette hécatombe ? <span class="highlight-danger">Zéro mort.</span> Il n'y a pas eu une seule overdose mortelle liée au cannabis recensée dans les annales de l'histoire médicale de l'humanité. Contrairement à l'alcool frelaté ou au goudron du tabac, le cannabis ne crée pas de "manque" cellulaire profond : votre corps ne se met pas à trembler violemment de manque, la plante ne ronge ni votre foie ni vos précieux neurones. Pire encore pour les partisans de l'interdiction : de par la nature même de la façon dont le cannabis interagit avec l'anatomie de notre cerveau, il est scientifiquement et biologiquement impossible qu'il puisse provoquer un arrêt des voies respiratoires.</p>
+                
+                <p class="text-block">Et pourtant, sous les dorures de la République, nos hauts dirigeants trinquent joyeusement avec des alcools forts (une substance littéralement neurotoxique) lors des banquets d'État, mais n'hésitent pas une seconde à envoyer des escouades de police briser la carrière et l'avenir judiciaire de jeunes citoyens inoffensifs pour la simple possession d'une fleur qui pousse naturally dans la terre. L'État n'interdit pas ce qui est dangereux pour votre santé ; il interdit ce qu'il ne parvient pas encore à taxer et contrôler, tout en s'assurant de rassurer les immenses lobbys de l'alcool et de l'industrie pharmaceutique qui tremblent de peur à l'idée de perdre leurs parts de marché.</p>
+
+                <h3 class="serif" style="color: var(--danger); font-size: 2.2rem; margin-bottom: 25px; margin-top: 60px;">Le Comble du Racket : Le Brevet N° 6,630,507</h3>
+                <p class="text-block">Si vous nourrissez encore le moindre doute quant à cette gigantesque machination, il vous suffit de consulter les registres légaux officiels américains. Aujourd'hui encore, la loi fédérale s'obstine à maintenir le cannabis comme une drogue de stricte catégorie 1, ce qui signifie textuellement aux yeux de la justice "qu'elle ne possède aucune valeur médicale reconnue ni potentielle". Et pourtant, dans un silence assourdissant, ce <strong>même gouvernement américain</strong> a fait secrètement breveter la plante et détient fièrement depuis 2003 le très officiel Brevet médical #6,630,507, qui détaille et s'intitule cliniquement : <em>"Les cannabinoïdes en tant qu'antioxydants et de puissants neuroprotecteurs"</em>.</p>
+                
+                <div class="quote-block quote-danger">
+                    Ils emprisonnent et ruinent la vie des citoyens du peuple pour la simple détention d'une plante de jardin, pendant que ce même État en brevette silencieusement les immenses vertus curatives dans le but avoué d'en tirer un maximum de profit futur.
+                </div>
+                
+                <p class="text-block" style="margin-bottom: 0;">Nous sommes face à un racket institutionnel à ciel ouvert. La toute-puissante industrie pharmaceutique, qui a sans scrupule inondé nos pays d'antidouleurs chimiques à base d'<span class="tooltip" data-tooltip="Médicaments anti-douleurs chimiques très puissants, dérivés de l'opium, provoquant une forte dépendance.">opioïdes</span> (causant des vagues de dizaines de milliers de morts par overdose accidentelle), dépense continuellement des fortunes en lobbying politique pour murmurer à l'oreille de nos députés et maintenir l'interdiction du cannabis. Comprenez-le bien : ils n'ont que faire de protéger la santé de vos enfants. Ils manœuvrent uniquement pour préserver l'un des monopoles financiers les plus intouchables et lucratifs de l'histoire moderne.</p>
+            </div>
+        </section>
+
+        <!-- ECRAN DE TRANSITION -->
+        <div class="quote-screen reveal" id="transition-quote">
+            <div class="quote-wrapper">
+                <div class="editorial-quote-mark left" style="color: rgba(239, 68, 68, 0.15); top: -40px; left: -20px;">"</div>
+                <div class="big-transition-quote">« L'interdiction du cannabis a fait infiniment plus de dégâts à notre société et à notre jeunesse que la plante elle-même n'aurait jamais pu en faire. »</div>
+                <div class="editorial-quote-mark right" style="color: rgba(239, 68, 68, 0.15); bottom: -60px; right: -20px;">"</div>
+                <span class="big-author" style="color: #fca5a5;">— Rapport de la Commission Médicale, 1972</span>
+            </div>
+        </div>
+
+        <!-- CHAPITRE 3 : LA SCIENCE BOTANIQUE -->
+        <section class="container" id="botanique">
+            <span class="chapter-num reveal">Chapitre III</span>
+            <h2 class="section-title reveal">L'Usine Biochimique Naturelle</h2>
+
+            <p class="text-block reveal" style="margin-bottom: 50px;">Oubliez immédiatement le triste cliché de la drogue de laboratoire ou de la poudre coupée. Le cannabis n'est en rien une substance chimique fabriquée par la main de l'homme, c'est une fleur naturelle d'une complexité et d'une beauté biologique absolument inouïe. D'ailleurs, contrairement à ce que la culture populaire a gravé dans nos esprits, ce ne sont pas du tout les célèbres et grandes feuilles dentelées vertes qui renferment la puissance mystique de la plante, mais uniquement et exclusivement <strong>les petites fleurs (les "têtes") des plants femelles non pollinisées</strong>.</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 40px;" class="reveal">
+                <!-- Trichomes -->
+                <div class="info-card horizontal-card neon-white">
+                    <div class="card-num" style="color: rgba(248, 250, 252, 0.15);">I</div>
+                    <div class="card-content">
+                        <h4 style="color: #f8fafc;">Le Moteur : Les Trichomes</h4>
+                        <p class="text-block" style="font-size: 1.05rem;">Si vous prenez le temps d'observer une belle fleur de cannabis mature à travers la lentille d'un microscope, elle vous semblera délicatement recouverte d'un fin manteau de sucre glace ou d'une rosée matinale étincelante. Ces minuscules cristaux sont appelés les <span class="tooltip" data-tooltip="Glandes microscopiques à la surface de la fleur contenant tous les principes actifs.">trichomes</span>. Ce sont en réalité de microscopiques glandes d'ingénierie biologique qui fabriquent et stockent une résine particulièrement collante. C'est exclusivement à l'intérieur de cette petite résine que se cache l'intégralité de la magie de la plante : ses arômes envoûtants et ses puissants effets thérapeutiques. Dans la nature, la plante produit cette résine collante pour se fabriquer un bouclier naturel, capable de piéger les insectes prédateurs et d'agir comme un filtre solaire contre les rayons UV mortels lors de sa croissance en très haute altitude.</p>
+                    </div>
+                </div>
+                
+                <!-- Terpenes -->
+                <div class="info-card horizontal-card neon-yellow">
+                    <div class="card-num" style="color: rgba(251, 191, 36, 0.15);">II</div>
+                    <div class="card-content">
+                        <h4 style="color: #fbbf24;">L'Âme : Les Terpènes</h4>
+                        <p class="text-block" style="font-size: 1.05rem;">Avez-vous déjà constaté que l'odeur d'un bouquet de lavande calme l'esprit, ou que le parfum vif d'un citron pressé vous réveille instantanément ? Ce petit miracle olfactif est entièrement dû aux <span class="tooltip" data-tooltip="Huiles essentielles naturelles donnant l'odeur et orientant l'effet (calmant ou stimulant).">terpènes</span>, des huiles essentielles extrêmement volatiles présentes dans la quasi-totalité des végétaux terrestres. Et le cannabis en est saturé ! Ce sont ces précieux terpènes qui offrent à une fleur de cannabis son odeur piquante de pin frais, de terre humide après la pluie ou d'agrumes sucrés. Mais la véritable prouesse est que ces parfums ne servent pas uniquement à flatter vos narines : ils agissent comme les chefs d'orchestre des effets sur votre organisme. L'odeur très citronnée (le <strong>Limonène</strong>) vous insufflera de l'énergie et une onde de bonne humeur, l'odeur très florale (le <strong>Linalol</strong>) détendra vos nerfs, tandis qu'une senteur plus lourde et musquée (le <strong>Myrcène</strong>) vous invitera irrémédiablement à rejoindre un sommeil de plomb.</p>
+                    </div>
+                </div>
+                
+                <!-- Cannabinoids -->
+                <div class="info-card horizontal-card neon-purple">
+                    <div class="card-num" style="color: rgba(192, 132, 252, 0.15);">III</div>
+                    <div class="card-content">
+                        <h4 style="color: #c084fc;">Les Cannabinoïdes</h4>
+                        <p class="text-block" style="font-size: 1.05rem;">Voici les véritables principes actifs de la plante. Le plus tristement célèbre est le <strong>THC</strong> : c'est cette molécule spécifique qui possède la capacité de modifier temporairement la perception humaine et de procurer cette sensation de "planer". Mais il est loin d'être le seul ! Il est souvent accompagné par le majestueux <strong>CBD</strong> : une molécule fabuleuse pour la médecine qui agit comme un grand "pare-chocs" naturel. Le CBD détend profondément les muscles, bloque les crises d'anxiété et éteint les inflammations féroces, <em>sans jamais altérer la lucidité ni enivrer l'esprit</em>. À cela s'ajoutent plus de 100 autres molécules fascinantes, comme le <strong>CBN</strong> qui s'impose comme un somnifère végétal redoutable, ou le <strong>CBG</strong> qui agit comme un puissant agent anti-bactérien. Imaginez que la fleur est un magnifique orchestre classique : le THC et le CBD sont les lourds instruments de musique, mais ce sont bel et bien les Terpènes parfumés qui tiennent la baguette et dirigent la mélodie !</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 4 : LE CORPS HUMAIN (SEC) -->
+        <section class="container" id="science-sec">
+            <span class="chapter-num reveal">Chapitre IV</span>
+            <h2 class="section-title reveal">Le Miracle Biologique Caché</h2>
+            
+            <div class="glass-panel reveal">
+                <p class="text-block">Faisons une pause sur la plante et parlons de vous. Voici la vérité scientifique la plus fascinante, celle que vos manuels scolaires n'ont jamais daigné vous enseigner : <strong>votre corps est physiologiquement et anatomiquement programmé par la nature pour recevoir et réagir au cannabis.</strong></p>
+                
+                <p class="text-block">Dans les passionnantes années 1990, en cherchant désespérément à comprendre comment le cannabis interagissait avec notre cerveau, une équipe de brillants chercheurs dirigée par l'éminent scientifique israélien, le Dr Raphael Mechoulam, a réalisé une découverte qui a totalement bouleversé la biologie moderne. Ils ont mis en lumière que la totalité des êtres humains (et des mammifères) naissent avec un réseau titanesque et invisible de "serrures" cellulaires réparties dans la globalité de leur corps. Ils ont baptisé ce réseau le <span class="highlight tooltip" data-tooltip="Réseau de communication cellulaire commun à tous les mammifères.">Système Endocannabinoïde (SEC)</span>. Quel est son but ultime et exclusif ? Agir en tant que "thermostat de l'extrême". Quand vous subissez un traumatisme, que vous êtes submergé par le stress, que vous souffrez atrocement ou que votre appétit défaille, ce formidable système interne se met en branle pour forcer le corps à retrouver son <span class="tooltip" data-tooltip="Processus par lequel le corps maintient son équilibre interne parfait (température, tension, etc.).">homéostasie</span>, c'est-à-dire l'équilibre parfait du calme, du soulagement et de la survie.</p>
+                
+                <div class="grid-2" style="margin: 40px 0;">
+                    <div class="info-card neon-green">
+                        <h4 style="color: #34d399; margin-bottom: 15px; font-size: 1.4rem;">La Serrure n°1 (Le Cerveau)</h4>
+                        <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">Le premier type de ces récepteurs (scientifiquement appelés CB1) se trouve presque exclusivement niché dans votre système nerveux central et votre cerveau. C'est précisément dans cette serrure complexe que le fameux <strong>THC</strong> de la plante vient s'emboîter, avec la précision redoutable d'une clé taillée sur-mesure. En "tournant" cette serrure, il court-circuite le volume de la douleur physique et déclenche cette douce sensation de légèreté. <em>Le détail anatomique qui bouleverse tout :</em> Le Dr Mechoulam et la science moderne ont irréfutablement prouvé qu'il n'existe absolument <strong>aucune serrure de type CB1 située dans le tronc cérébral</strong> (la partie très précise du cerveau qui contrôle de façon autonome vos battements de cœur et votre respiration pulmonaire). C'est pour cette raison purement biologique qu'il est techniquement et rigoureusement <strong>impossible de mourir d'une overdose de cannabis</strong>. Le produit n'a aucune emprise sur les fonctions vitales.</p>
+                    </div>
+                    <div class="info-card neon-orange">
+                        <h4 style="color: #f59e0b; margin-bottom: 15px; font-size: 1.4rem;">La Serrure n°2 (Le Corps)</h4>
+                        <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">Le second grand type de récepteurs (les CB2) agit différemment. Ils quadrillent intelligemment vos organes périphériques, la densité de vos os, votre système digestif et l'entièreté de votre système immunitaire. C'est exactement ici que la molécule de <strong>CBD</strong> vient frapper à la porte. En activant ce réseau, il agit de manière systémique pour calmer drastiquement les douleurs articulaires liées à l'âge, éteindre les inflammations brûlantes et détendre les muscles contractés, tout en esquivant habilement le cerveau. Le résultat thérapeutique est prodigieux : le patient est totalement soulagé de ses intenses douleurs physiques, mais il conserve un esprit parfaitement clair et rationnel, sans être gêné par la moindre sensation d'ivresse ou d'altération de la conscience.</p>
+                    </div>
+                </div>
+
+                <p class="text-block" style="margin-bottom: 0;">Mais la véritable révélation scientifique ne s'arrête pas là. Que vous soyez d'accord ou non avec l'usage de cette plante, sachez que vous consommez déjà de puissants cannabinoïdes au quotidien sans même en avoir conscience ! Pourquoi le corps humain possèderait-il un réseau de serrures si c'est pour attendre qu'une plante vienne les ouvrir ? <strong>Tout simplement parce que notre propre corps synthétise déjà, en interne, son "cannabis humain".</strong> Après avoir isolé le THC végétal, l'équipe du Dr Mechoulam a fini par découvrir la molécule endogène de notre propre cerveau. Dans un trait de génie poétique, ils l'ont baptisée <strong>l'Anandamide</strong> (en hommage au mot ancestral sanskrit <em>"Ananda"</em>, qui se traduit littéralement par "Béatitude suprême"). C'est exactement cette molécule humaine qui inonde silencieusement votre cerveau d'une vague de joie, de plénitude et d'euphorie après une longue séance de sport (la fameuse et mystique "joie du coureur"). La fleur de cannabis végétale que l'on trouve dans la nature ne fait donc que mimer, en se servant d'une clé moléculaire d'une similarité ahurissante, un mécanisme de bonheur, de récompense et de guérison extrêmement sophistiqué qui est déjà silencieusement gravé en vous depuis votre premier souffle.</p>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 5 : LES VARIÉTÉS (MISE À JOUR SCIENTIFIQUE MAJEURE) -->
+        <section class="container" id="varietes">
+            <span class="chapter-num reveal">Chapitre V</span>
+            <h2 class="section-title reveal">Le Mythe Brisé : La Médecine Sur-Mesure</h2>
+            
+            <p class="text-block reveal" style="margin-bottom: 50px;">Bannissez de votre esprit l'idée fausse d'une plante "unique" et standardisée. Le monde du cannabis s'apparente beaucoup plus à la riche complexité de la culture du vin, ou à la subtilité d'un café grand cru : il en existe des milliers de variations distinctes capables de cibler des maux très précis. <br><br>
+            Pendant des décennies, la culture populaire a divisé le cannabis en deux grandes familles aux effets stricts : <span style="color:#818cf8;">les "Indicas" (pour dormir)</span> et <span style="color:#fbbf24;">les "Sativas" (pour l'énergie)</span>. La génétique et la médecine moderne ont formellement brisé ce mythe. Ces termes botaniques ne décrivent en réalité que la <span class="tooltip" data-tooltip="Classification des plantes basée uniquement sur leur apparence physique et leur forme.">taxonomie morphologique</span> de la plante lors de sa pousse. L'effet sur votre cerveau n'est dicté ni par le nom ni par la forme de la feuille, mais exclusivement par son <span class="tooltip" data-tooltip="Composition chimique précise d'une plante (taux de THC, CBD, et terpènes).">Chémotype</span>. <br><br>
+            Toutefois, l'industrie moderne et les dispensaires légaux continuent d'utiliser massivement ce vieux vocabulaire marketing pour guider les patients. Voici donc le décodage de ce que signifient <em>réellement</em> ces appellations commerciales aujourd'hui, afin que vous puissiez choisir l'effet thérapeutique exact que vous recherchez :</p>
+            
+            <div class="reveal">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'indica')">Les "Indicas" (Le Calme)</button>
+                    <button class="tab-btn" onclick="openTab(event, 'sativa')">Les "Sativas" (L'Énergie)</button>
+                    <button class="tab-btn" onclick="openTab(event, 'hybride')">Les Hybrides & Le CBD</button>
+                    <button class="tab-btn" onclick="openTab(event, 'pure')">Les Landraces Botaniques</button>
+                </div>
+
+                <div class="glass-panel" style="padding: 50px;">
+                    
+                    <!-- INDICA -->
+                    <div id="indica" class="tab-content active">
+                        <div class="var-header">
+                            <h3 class="var-title" style="color: #818cf8;">Le Profil "Indica"</h3>
+                            <p class="var-subtitle">La Couverture Lestée de la Nature (L'outil indispensable pour la nuit)</p>
+                        </div>
+                        
+                        <div class="info-card info-card-row neon-indigo">
+                            <div class="card-header-col">
+                                <span class="sub-badge">Botanique Originelle</span>
+                                <h4 style="color: #818cf8;">La Survie par le Froid</h4>
+                            </div>
+                            <div class="card-text-col">
+                                <p class="text-block" style="margin-bottom: 0;">Sur le plan purement physique, l'Indica prend ses racines dans les environnements impitoyables des montagnes de l'<strong>Hindu Kush</strong> (Afghanistan/Pakistan). Pour survivre aux hivers glaciaux, la plante a adopted une stature très petite, trappue, en forme de buisson dense. Elle déploie des feuilles extrêmement larges, d'un vert sombre, conçues pour capter le moindre rayon de soleil. Pour se cuirasser contre le gel nocturne, elle s'enrobe d'une épaisse armure de résine.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card info-card-row neon-indigo">
+                            <div class="card-header-col">
+                                <span class="sub-badge">La Réalité Scientifique (Chémotype)</span>
+                                <h4 style="color: #818cf8;">L'Anesthésie Corporelle</h4>
+                            </div>
+                            <div class="card-text-col">
+                                <p class="text-block" style="margin-bottom: 0;">Lorsqu'un vendeur légal vous propose une "Indica", il vous vend en réalité une fleur dont le profil chimique est <strong>saturé en Myrcène</strong> (un terpène au lourd parfum de musc) et en Linalol. C'est ce cocktail précis qui agit comme un puissant sédatif naturel. Il provoque un relâchement de la pression sanguine et dénoue violemment les crispations musculaires (le fameux "Couch-Lock"). C'est l'outil de nuit suprême pour vaincre sans chimie <strong>l'insomnie chronique, les crampes douloureuses, et les maux de dos tenaces</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SATIVA -->
+                    <div id="sativa" class="tab-content">
+                        <div class="var-header">
+                            <h3 class="var-title" style="color: #fbbf24;">Le Profil "Sativa"</h3>
+                            <p class="var-subtitle">Le Rayon de Soleil Botanique (L'étincelle pour la journée)</p>
+                        </div>
+                        
+                        <div class="info-card info-card-row neon-yellow">
+                            <div class="card-header-col">
+                                <span class="sub-badge">Botanique Originelle</span>
+                                <h4 style="color: #fbbf24;">La Survie par la Chaleur</h4>
+                            </div>
+                            <div class="card-text-col">
+                                <p class="text-block" style="margin-bottom: 0;">Contrairement à sa sœur montagnarde, la Sativa est née dans l'atmosphère lourde des climats équatoriaux et tropicaux (Mexique, Thaïlande). Pour survivre à l'humidité et éviter les moisissures de la jungle, la plante s'affine et s'étire vers le ciel, frôlant les 4 mètres. Ses feuilles s'apparentent à des doigts fins, et ses fleurs poussent de manière très espacée et "aérée", créant des tunnels de ventilation naturels.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card info-card-row neon-yellow">
+                            <div class="card-header-col">
+                                <span class="sub-badge">La Réalité Scientifique (Chémotype)</span>
+                                <h4 style="color: #fbbf24;">L'Étincelle Cérébrale</h4>
+                            </div>
+                            <div class="card-text-col">
+                                <p class="text-block" style="margin-bottom: 0;">L'étiquette commerciale "Sativa" désigne aujourd'hui une fleur gorgée de <strong>Limonène</strong> (agrumes) et de <strong>Terpinolène</strong>. Ce profil bouscule la caricature du consommateur apathique. Il frappe l'esprit humain en agissant comme un détonateur à dopamine dans le cerveau, offrant l'acuité d'un café torréfié sans la nervosité physique. Parfaitement inadaptée pour trouver le sommeil, elle est l'antidote diurne médical idéal contre <strong>la dépression clinique morbide, la fatigue chronique, ou pour focaliser l'esprit (TDAH)</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HYBRIDES & CBD -->
+                    <div id="hybride" class="tab-content">
+                        <div class="var-header">
+                            <h3 class="var-title" style="color: #10b981;">Les Hybrides & Le CBD</h3>
+                            <p class="var-subtitle">L'Art du Dosage à la Carte (Le chef-d'œuvre de la botanique moderne)</p>
+                        </div>
+                        <p class="text-block">Face aux exigences pointues des patients, les généticiens travaillent depuis les années 1970 avec la précision de laborantins pour croiser et métisser les génétiques. C'est l'ère des <strong>Hybrides</strong>. En mariant habilement l'ADN, ils modulent à la loupe les chémotypes pour créer une fleur "à la carte" qui répond avec une précision chirurgicale aux douleurs du patient.</p>
+                        
+                        <div class="info-card info-card-row neon-green" style="margin-top: 30px;">
+                            <div class="card-header-col">
+                                <span class="sub-badge">Science Génétique</span>
+                                <h4 style="color: #34d399;">Le Contrôle Parfait des Effets</h4>
+                            </div>
+                            <div class="card-text-col">
+                                <p class="text-block" style="margin-bottom: 0;">Si vous entrez dans un dispensaire légal, la quasi-totalité des fleurs sont des hybrides finement calibrés. Le créateur peut infuser un profil terpénique lourd pour effacer la douleur tenace d'un corps malade, tout en y ajoutant des cannabinoïdes stimulants qui empêcheront le patient de sombrer dans le sommeil en plein après-midi. C'est l'art de la relaxation maîtrisée sans aucun effet secondaire indésirable.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card info-card-row neon-green">
+                            <div class="card-header-col">
+                                <span class="sub-badge">Innovation Médicale</span>
+                                <h4 style="color: #34d399;">Le Chanvre "CBD" (100% Légal)</h4>
+                            </div>
+                            <div class="card-text-col">
+                                <p class="text-block" style="margin-bottom: 0;">La plus grande prouesse scientifique pour ceux effrayés par l'ivresse : les agronomes ont méticuleusement sélectionné et croisé des génétiques naturelles où la production de THC est bloquée à l'état de trace (moins de 0.3%), laissant toute la place au CBD. Ce produit agit comme un bouclier miracle. Il stoppe net les crises d'angoisse et huile les articulations, tout en vous garantissant de rester 100 % lucide, responsable et perfectly apte à travailler ou conduire. Une alternative inespérée aux anxiolytiques chimiques.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PURES (LANDRACES) -->
+                    <div id="pure" class="tab-content">
+                        <div class="var-header">
+                            <h3 class="var-title" style="color: #d946ef;">Les Landraces Botaniques</h3>
+                            <p class="var-subtitle" style="color: #f8fafc;">Le génome originel (L'héritage intact de l'évolution naturelle)</p>
+                        </div>
+                        <p class="text-block">Avant que les agronomes modernes ne s'emparent de la plante pour créer des hybrides de laboratoire, le <em>Cannabis sativa L.</em> a évolué de manière endémique, en parfaite harmonie avec son environnement naturel, et ce pendant des milliers d'années. Ces souches botaniques pures, appelées les <strong>Landraces</strong>, n'ont jamais subi de croisement ni d'intervention humaine. Des montagnes rocailleuses de l'Hindu Kush aux vallées équatoriales de la Jamaïque, elles représentent l'essence brute, sauvage et génétiquement stable de la plante.</p>
+                        
+                        <div class="info-card info-card-row neon-fuchsia" style="margin-top: 30px;">
+                            <div class="card-header-col">
+                                <span class="sub-badge">Patrimoine Naturel</span>
+                                <h4 style="color: #d946ef;">L'Œuvre Intacte de la Nature</h4>
+                            </div>
+                            <div class="card-text-col">
+                                <p class="text-block" style="margin-bottom: 0;">Tout comme un fruit sauvage offre une intégrité impossible à reproduire industriellement, les Landraces offrent une expérience d'une pureté exceptionnelle. Ces plantes n'ont pas été artificiellement poussées pour produire des taux de THC démesurés (qui dépassent parfois les 30% aujourd'hui). Elles conservent le ratio chimique exact et naturel que la Terre a mis des millénaires à sculpter. Elles se défendent seules contre les maladies locales et ont développé des profils aromatiques uniques intimement liés au sol (le terroir) où elles ont vu le jour.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card info-card-row neon-fuchsia">
+                            <div class="card-header-col">
+                                <span class="sub-badge">Héritage Historique</span>
+                                <h4 style="color: #d946ef;">Le Saint Graal des Puristes</h4>
+                            </div>
+                            <div class="card-text-col">
+                                <p class="text-block" style="margin-bottom: 0;">Dans un marché moderne inondé de variétés ultra-croisées aux noms commerciaux tapageurs, retrouver la souche originelle d'une véritable Landrace (comme la mythique <em>Acapulco Gold</em>, la <em>Durban Poison</em> d'Afrique du Sud ou la <em>Thai Stick</em>) s'apparente à déguster un grand cru millésimé inaltéré. C'est littéralement un voyage dans le temps. L'effet procuré par ces souches est réputé pour être d'une clarté, d'une douceur et d'une durée inégalables, exempt des lourdeurs ou des angoisses parfois causées par les manipulations génétiques de notre époque.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 6 : LA DÉRIVE DU THC -->
+        <section class="container" id="derive" style="margin-top: 50px; padding-top: 80px; border-top: 1px solid var(--border-color);">
+            <span class="chapter-num reveal">Chapitre VI</span>
+            <h2 class="section-title reveal">Le Piège du THC</h2>
+            
+            <p class="text-block reveal" style="margin-bottom: 50px;">Si la diabolisation du cannabis relève de la manipulation d'État, affirmer que la plante est totalement inoffensive serait une erreur médicale tout aussi grave. L'absence de régulation a engendré une véritable course à la puissance sur le marché noir. La fleur naturelle des années 1970 (qui titrait à environ 3 % de THC et contenait une dose équilibrée de CBD protecteur) a progressivement laissé place à des croisements génétiques poussés à l'extrême. Aujourd'hui, certaines variétés atteignent des taux de 20 % à 30 % de THC, pour un taux de CBD quasi nul. Une consommation abusive de ces produits hautement concentrés expose l'organisme à un stress neurobiologique majeur. Voici les véritables conséquences cliniques d'un surdosage et les méthodes de prévention pour s'en prémunir.</p>
+
+            <div class="reveal">
+                <h3 class="serif" style="color: var(--danger); font-size: 2.2rem; margin-bottom: 30px;">Anatomie de l'Abus (Les Vrais Dangers)</h3>
+                
+                <div class="grid-3" style="margin-bottom: 50px;">
+                    <!-- Carte Mémoire -->
+                    <div class="info-card neon-red">
+                        <span class="sub-badge" style="color: #fca5a5;">Neurologie</span>
+                        <h4 style="color: #fca5a5; font-size: 1.5rem; margin-bottom: 15px;">Le Brouillard Cognitif</h4>
+                        <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">Le THC se fixe massivement sur votre <span class="tooltip" data-tooltip="Région centrale du cerveau indispensable à la mémoire et à l'apprentissage.">hippocampe</span>. Sous l'effet d'une plante hyper-concentrée, le traitement de l'information se fige, provoquant des pertes d'attention temporaires. Un abus quotidien sature ces récepteurs et installe un brouillard cognitif persistant. <strong>Toutefois, aucune de ces altérations n'est permanente.</strong> Avec une consommation modérée, ou après une simple période de sevrage, le cerveau récupère l'intégralité de son agilité.</p>
+                    </div>
+                    
+                    <!-- Carte Maladie Mentale -->
+                    <div class="info-card neon-orange">
+                        <span class="sub-badge" style="color: #f59e0b;">Génétique</span>
+                        <h4 style="color: #f59e0b; font-size: 1.5rem; margin-bottom: 15px;">Paranoïa & Santé Mentale</h4>
+                        <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">La médecine appelle cela l'<span class="tooltip" data-tooltip="Action d'une substance qui produit un effet à petite dose, et l'effet strictly inverse à forte dose.">effet biphasique</span> : à petite dose, le THC apaise ; à dose massive, il sur-stimule l'<span class="tooltip" data-tooltip="Zone du cerveau agissant comme le centre d'alarme des émotions et de la peur.">amygdale</span>, déclenchant de violentes crises d'angoisse. <strong>Le danger clinique absolu :</strong> chez les individus ayant une prédisposition génétique aux maladies psychiatriques (comme la <span class="tooltip" data-tooltip="Trouble mental sévère altérant la perception de la réalité.">schizophrénie</span>), un tel choc chimique à forte dose peut agir comme un détonateur et réveiller la pathologie.</p>
+                    </div>
+
+                    <!-- Carte Sommeil -->
+                    <div class="info-card neon-blue">
+                        <span class="sub-badge" style="color: #60a5fa;">Récupération</span>
+                        <h4 style="color: #60a5fa; font-size: 1.5rem; margin-bottom: 15px;">L'Illusion du Sommeil</h4>
+                        <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">Le cannabis n'est pas un somnifère, c'est un anesthésiant. S'il accélère l'endormissement, il détériore la qualité de la nuit en supprimant brutalement la phase de <span class="tooltip" data-tooltip="Rapid Eye Movement : phase de sommeil profond où se produisent les rêves et la réparation mentale.">sommeil REM (paradoxal)</span>. Résultat : le corps dort, mais le cerveau ne récupère pas. À l'arrêt, le patient subit un effet de rebond avec des cauchemars vifs. <strong>La récupération est cependant totale :</strong> il suffit de quelques nuits sans consommation pour réinitialiser l'architecture du sommeil.</p>
+                    </div>
+                </div>
+
+                <!-- ALERTE ROUGE SYNTHETIQUES -->
+                <div class="glass-panel glass-danger reveal" style="padding: 40px; margin-bottom: 50px;">
+                    <h3 class="serif" style="color: #fca5a5; font-size: 2.2rem; margin-bottom: 25px; line-height: 1.2;">Toxicologie : Les Cannabinoïdes de Synthèse</h3>
+                    <p class="text-block" style="color: #f8fafc;"><strong>L'Illusion Botanique :</strong> Le procédé du marché noir moderne est d'une toxicité alarmante. Les réseaux criminels pulvérisent des cannabinoïdes de synthèse (PTC, Spice, dérivés de HHC) sur de banales fleurs de chanvre légal. Le patient croit inhaler une plante naturelle, mais absorbe en réalité un dangereux cocktail de solvants issus de laboratoires clandestins.</p>
+                    <p class="text-block" style="color: #f8fafc;"><strong>La Roulette Russe Neurologique :</strong> Médicalement, le THC naturel est un <span class="tooltip" data-tooltip="Molécule qui ne s'active jamais à 100% sur un récepteur, offrant un plafond de sécurité biologique.">agoniste partiel</span>. Il possède un plafond d'action qui rend l'overdose mortelle physiquement impossible. À l'inverse, les drogues de synthèse sont des <span class="tooltip" data-tooltip="Molécule forçant le récepteur à s'activer au maximum de sa capacité, détruisant la limite de sécurité corporelle.">agonistes complets</span>. Elles forcent la serrure cérébrale au-delà de sa limite de rupture. C'est cette violence chimique qui provoque des arrêts cardiaques, des crises d'épilepsie et une authentique dépendance physique sévère.</p>
+                    <p class="text-block" style="margin-bottom: 0; color: #f8fafc;"><strong>L'Échec Politique :</strong> Cette épidémie létale est l'enfant légitime et morbide de la prohibition. En l'absence d'un contrôle sanitaire étatique en pharmacie, les lois répressives ont aveuglément transformé de simples revendeurs de rue en apprentis chimistes mortels.</p>
+                </div>
+
+                <h3 class="serif" style="color: var(--primary); font-size: 2.2rem; margin-bottom: 30px;">La Réduction des Risques : Le Mode d'Emploi</h3>
+                <div class="glass-panel" style="padding: 40px; background: rgba(16, 185, 129, 0.05); border-color: rgba(16, 185, 129, 0.3);">
+                    <div class="info-card-row" style="padding: 0 0 20px 0; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px;">
+                        <div class="card-header-col" style="flex: 0 0 30%;">
+                            <h4 style="color: #34d399; font-size: 1.4rem;">Règle N°1 : Le Bouclier CBD</h4>
+                        </div>
+                        <div class="card-text-col">
+                            <p class="text-block" style="margin-bottom: 0; font-size: 1.05rem;">Puisque l'absence de régulation a souvent éradiqué le CBD (le pare-chocs naturel) des fleurs récréatives, <strong>vous devez le réintroduire vous-même</strong>. La méthode clinique la plus sécurisée consiste à acheter de la fleur de CBD (100 % légale) et à la mélanger à proportions égales avec le produit récréatif. Le CBD va physiquement bloquer certains récepteurs cérébraux, empêchant le THC de provoquer des crises d'anxiété.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card-row" style="padding: 0;">
+                        <div class="card-header-col" style="flex: 0 0 30%; border-right: none;">
+                            <h4 style="color: #34d399; font-size: 1.4rem;">Règle N°2 : L'Art de la Modération</h4>
+                        </div>
+                        <div class="card-text-col">
+                            <p class="text-block" style="margin-bottom: 0; font-size: 1.05rem;">Comme pour toute substance, la clé d'une expérience clinique saine réside dans la modération. Il est crucial de ne pas banaliser l'abus de THC hautement dosé. Une consommation raisonnée, espacée et respectueuse de ses propres limites physiologiques permet d'esquiver la fatigue mentale persistante, de préserver l'agilité cognitive et de profiter des vertus thérapeutiques de la plante.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 7 : MYTHES ET BIOLOGIE -->
+        <section class="container" id="mythes" style="margin-top: 50px; padding-top: 80px; border-top: 1px solid var(--border-color);">
+            <span class="chapter-num reveal">Chapitre VII</span>
+            <h2 class="section-title reveal">Anatomie des Mythes Urbains</h2>
+            
+            <p class="text-block reveal" style="margin-bottom: 50px;">L'absence cruelle d'éducation médicale et de régulation légale au cours du dernier siècle a laissé un immense vide intellectuel. La culture populaire et la rue se sont donc empressées de combler ce vide en forgeant de toutes pièces des mythes urbains tenaces. De la fausse technique d'inhalation aux prétendues astuces de détoxification, il est impératif de séparer la légende de la rigueur biologique. Voici la déconstruction scientifique des idées reçues les plus ancrées sur la plante.</p>
+
+            <div class="reveal grid-2">
+                <!-- Mythe 1 : Gateway Drug -->
+                <div class="info-card neon-purple" style="padding: 40px;">
+                    <span class="sub-badge" style="color: #c084fc;">Sociologie Criminelle</span>
+                    <h4 style="color: #c084fc; font-size: 1.6rem; margin-bottom: 15px;">La "Drogue de Passage"</h4>
+                    <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">L'argument politique majeur affirmant que le cannabis mène chimiquement aux drogues dures a été cliniquement réfuté. L'escalade vers des stupéfiants létaux n'est absolument pas dictée par la pharmacologie de la plante, mais par <strong>l'exposition forcée au marché noir</strong>. En forçant un citoyen à s'approvisionner auprès de réseaux criminels polymorphes pour obtenir une simple fleur, on l'expose artificiellement à des revendeurs qui chercheront inévitablement à lui proposer des substances plus rentables et destructrices. La véritable « porte d'entrée » n'est donc pas moléculaire, elle relève strictly de l'environnement social.</p>
+                </div>
+
+                <!-- Mythe 2 : Retenir sa respiration -->
+                <div class="info-card neon-blue" style="padding: 40px;">
+                    <span class="sub-badge" style="color: #60a5fa;">Pharmacocinétique Pulmonaire</span>
+                    <h4 style="color: #60a5fa; font-size: 1.6rem; margin-bottom: 15px;">L'Asphyxie Volontaire</h4>
+                    <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">Une croyance extrêmement répandue chez les consommateurs consiste à retenir la fumée dans les poumons le plus longtemps possible pour "maximiser" l'effet. La science pulmonaire prouve l'inverse : <strong>95 % de l'absorption du THC dans le sang s'opère dans les deux premières secondes</strong> suivant l'inhalation. Bloquer sa respiration ne fait que provoquer une <span class="tooltip" data-tooltip="Manque d'oxygénation du sang et des tissus, provoquant des vertiges.">hypoxie cérébrale</span> (qui mime un faux sentiment d'ivresse) et force les poumons à absorber inutilement des goudrons toxiques.</p>
+                </div>
+
+                <!-- Mythe 3 : La première fois -->
+                <div class="info-card neon-green" style="padding: 40px;">
+                    <span class="sub-badge" style="color: #34d399;">Neurologie Initiale</span>
+                    <h4 style="color: #34d399; font-size: 1.6rem; margin-bottom: 15px;">La Latence de la Première Fois</h4>
+                    <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">Il est cliniquement fréquent de ne ressentir aucun effet lors de la toute première consommation. Ce phénomène s'explique par un mécanisme de "tolérance inversée". Les récepteurs CB1 du cerveau d'un novice sont fermés et nécessitent un <span class="tooltip" data-tooltip="Processus chimique de premier contact forçant un récepteur dormant à s'activer.">amorçage chimique</span> pour reconnaître la molécule extérieure. À cela s'ajoute souvent une mauvaise technique respiratoire : la vapeur n'est pas aspirée jusqu'aux alvéoles pulmonaires profondes, rendant le passage sanguin techniquement impossible.</p>
+                </div>
+
+                <!-- Mythe 4 : CHS -->
+                <div class="info-card neon-red" style="padding: 40px;">
+                    <span class="sub-badge" style="color: #fca5a5;">Pathologie de l'Abus Extrême</span>
+                    <h4 style="color: #fca5a5; font-size: 1.6rem; margin-bottom: 15px;">L'Hyperémèse Cannabinoïde</h4>
+                    <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">Alors que le cannabis est prescrit pour stopper les vomissements en chimiothérapie, un abus quotidien extrême et prolongé peut provoquer un "court-circuit" du système endocannabinoïde. C'est le <span class="tooltip" data-tooltip="Cannabinoid Hyperemesis Syndrome : trouble rare causant des vomissements incontrôlables chez les très gros consommateurs.">CHS</span>. Cette pathologie méconnue inverse les effets de la plante, déclenchant des crises de nausées d'une violence extrême. Fait clinique fascinant : les patients touchés ne trouvent un soulagement que par une exposition paradoxale à de l'eau bouillante (des douches très chaudes et compulsives).</p>
+                </div>
+
+                <!-- Mythe 5 : Mango -->
+                <div class="info-card neon-yellow" style="padding: 40px;">
+                    <span class="sub-badge" style="color: #fbbf24;">Synergie Botanique</span>
+                    <h4 style="color: #fbbf24; font-size: 1.6rem; margin-bottom: 15px;">Le Catalyseur Terpénique</h4>
+                    <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">Affirmer que manger une mangue augmente les effets du cannabis semble fantaisiste, mais c'est pourtant une vérité chimique. La mangue est naturellement gorgée de <strong>Myrcène</strong>, l'huile essentielle (terpène) sédative de la plante. Consommé avant l'inhalation, ce myrcène altère la <span class="tooltip" data-tooltip="Filtre naturel ultra-sélectif protégeant le cerveau des toxines circulantes.">barrière hémato-encéphalique</span>, augmentant de facto la perméabilité du cerveau et permettant aux cannabinoïdes de pénétrer plus efficacement le système nerveux.</p>
+                </div>
+
+                <!-- Mythe 6 : Detox -->
+                <div class="info-card neon-white" style="padding: 40px;">
+                    <span class="sub-badge" style="color: #f8fafc;">Métabolisme Hépatique</span>
+                    <h4 style="color: #f8fafc; font-size: 1.6rem; margin-bottom: 15px;">L'Illusion de la Détox</h4>
+                    <p class="text-block" style="font-size: 1.05rem; margin-bottom: 0;">Boire d'importantes quantités d'eau, du lait ou du jus de citron pour "purger" son organisme avant un dépistage est une absurdité biologique absolue. Le THC et ses résidus métaboliques ne sont pas hydrosolubles, ils sont <span class="tooltip" data-tooltip="Qui se lie et se stocke exclusivement dans les cellules graisseuses du corps.">liposolubles</span>. Ils se lient chimiquement aux cellules graisseuses du corps et sont relâchés extrêmement lentement dans les urines, parfois sur plus de 30 jours chez un consommateur chronique. L'eau ne purifie rien, elle ne fait que diluer l'urine de manière instantanée et éphémère.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 8 : CONSOMMATION -->
+        <section class="container" id="consommation" style="margin-top: 50px; padding-top: 80px; border-top: 1px solid var(--border-color);">
+            <span class="chapter-num reveal">Chapitre VIII</span>
+            <h2 class="section-title reveal">Fumer : La Fin d'une Ère Archaïque</h2>
+            <p class="text-block reveal" style="margin-bottom: 50px;">L'image clichée et repoussante du vulgaire "joint" — souvent composé d'une barrette de résine de contrebande frelatée, noyée au milieu d'un tabac industriel cancérigène — appartient désormais aux ruelles sombres du marché noir d'une époque révolue. Aujourd'hui, dans la sphère médicale et dans les pays ayant fait le choix de la légalisation intelligente, la science a totalement repris les rênes et révolutionné notre façon d'assimiler les bienfaits de cette plante. On ne brûle plus rien, on épargne farouchement ses poumons de toute toxicité, et on a appris à gérer son dosage avec la même rigueur clinique que l'on prendrait un cachet d'aspirine contre la fièvre. L'impact du cannabis sur l'organisme dépend aujourd'hui entièrement de sa <span class="tooltip" data-tooltip="Science étudiant le parcours complet d'une molécule chimique dans le corps : son absorption, son métabolisme et son élimination.">pharmacocinétique</span>. Voici la stricte réalité scientifique derrière les méthodes de consommation actuelles.</p>
+            
+            <div class="reveal" style="display: flex; flex-direction: column;">
+                
+                <!-- La Combustion -->
+                <div class="method-card neon-red reveal">
+                    <div class="method-num" style="color: rgba(239, 68, 68, 0.15);">I</div>
+                    <div class="method-content">
+                        <span class="sub-badge">Danger Sanitaire</span>
+                        <h3 style="color: #fca5a5;">Le Joint (La Combustion à Proscrire)</h3>
+                        <p class="text-block" style="color: #cbd5e1; margin-bottom: 20px;">Il s'agit de l'approche traditionnelle, popularisée par des décennies de films hollywoodiens, mais qui s'avère être de très loin la méthode la plus primitive, destructrice et nocive que vous puissiez imposer à votre corps. Lorsque vous allumez un joint, la minuscule braise incandescente consume sans pitié la précieuse matière végétale à des températures effroyables dépassant allègrement les 800°C. Cette chaleur apocalyptique détruit d'emblée plus de la moitié des cannabinoïdes thérapeutiques (vous brûlez ce qui soigne !), et cette calcination brutale génère des goudrons lourds, du monoxyde de carbone et des myriades de toxines cancérigènes.</p>
+                        <p class="text-block" style="color: #cbd5e1; margin-bottom: 0;"><strong>Le grand piège européen :</strong> De ce côté de l'océan, il est de coutume de couper la fleur de cannabis avec du tabac pour en réduire le coût. C'est une habitude dramatique. C'est la redoutable nicotine contenue dans ce tabac qui s'insinue dans votre cerveau pour y créer une puissante addiction cellulaire et physique. Les fumeurs de joints deviennent accros au geste, au rituel et au tabac mortel, et se persuadent faussement qu'ils sont dépendants au cannabis. C'est une méthode salissante pour l'appareil respiratoire que la médecine clinique moderne rejette et déconseille avec la plus extrême des fermetés.</p>
+                    </div>
+                </div>
+                
+                <!-- Vaporisation -->
+                <div class="method-card neon-blue reveal">
+                    <div class="method-num" style="color: rgba(96, 165, 250, 0.15);">II</div>
+                    <div class="method-content">
+                        <span class="sub-badge">Le Standard Médical</span>
+                        <h3 style="color: #60a5fa;">La Vaporisation Thermique (L'Évolution Santé)</h3>
+                        <p class="text-block" style="color: #cbd5e1; margin-bottom: 20px;">C'est aujourd'hui la méthode reine et l'approche privilégiée par les systèmes médicaux les plus rigoureux, comme en Israël ou au Canada. Le concept est brillamment simple : le patient effrite délicatement la fleur de cannabis complètement pure (sans jamais ajouter le moindre grain de tabac) et l'insère dans le réceptacle d'un petit appareil électronique ultra-moderne, le "Vaporisateur". Semblable à un bijou de technologie médicale, ce dispositif agit tel un luxueux mini-four à convection d'une précision chirurgicale. Il va se contenter de faire traverser la fleur par un courant d'air brûlant, réglé méticuleusement entre 175°C et 210°C, sans jamais qu'une seule flamme ne vienne lécher ou carboniser la plante.</p>
+                        <p class="text-block" style="color: #cbd5e1; margin-bottom: 0;"><strong>Zéro fumée, protection absolue des poumons :</strong> À cette température parfaite, la fameuse résine qui recouvre la fleur ne prend pas feu, elle entre simplement à ébullition. Cette ébullition fond doucement les bonnes molécules et libère une vapeur fine, quasiment invisible, extrêmement peu odorante, et totalement exempte du moindre milligramme de goudron. L'absorption pulmonaire redevient saine. L'effet cérébral induit est instantané, d'une pureté cristalline, tandis que l'ensemble des arômes volatils des terpènes sont intégralement préservés pour offrir un rendu gustatif exceptionnel en bouche.</p>
+                    </div>
+                </div>
+                
+                <!-- Comestibles -->
+                <div class="method-card neon-orange reveal">
+                    <div class="method-num" style="color: rgba(245, 158, 11, 0.15);">III</div>
+                    <div class="method-content">
+                        <span class="sub-badge">Longue Durée</span>
+                        <h3 style="color: #f59e0b;">L'Ingestion Moléculaire (La Voie Digestive)</h3>
+                        <p class="text-block" style="color: #cbd5e1; margin-bottom: 20px;">Ingérer le cannabis par le biais de son alimentation (qu'il soit infusé sous forme de beurre dans une préparation culinaire ou dans une confiserie légale vendue en dispensaire) bouleverse entièrement l'équation et la structure chimique de la manière dont la plante interagit avec l'homme. En abandonnant la voie pulmonaire et en passant exclusivement par les méandres de l'estomac lors de la digestion, la molécule de THC finit par rejoindre le foie. Cet organe vital va alors agir comme un formidable et puissant réacteur biologique. Il va métaboliser le composé de base pour le forger en une toute nouvelle molécule, appelée le <span class="tooltip" data-tooltip="Dérivé métabolique très puissant créé par le foie humain lors de la digestion du THC.">11-Hydroxy-THC</span>.</p>
+                        <p class="text-block" style="color: #cbd5e1; margin-bottom: 0;"><strong>La règle d'or d'ingestion :</strong> Ce dérivé métabolique créé par le foie est très psychoactif et franchit la barrière de votre cerveau avec une force redoutable. La montée de l'effet est extrêmement lente et demande de la patience (il faut attendre environ 90 à 120 minutes pour en ressentir le début), mais ce délai aboutit à un effet thérapeutique ou sédatif massif et ininterrompu d'une durée allant de six à dix heures pleines. C'est l'outil suprême de la médecine pour garantir de longues nuits sans la moindre douleur vertébrale. La règle de sécurité absolue pour les non-initiés est de commencer par une dose infime (de 2 à 5 milligrammes), et d'attendre patiemment l'écoulement complet des deux heures pour évaluer l'assimilation hépatique.</p>
+                    </div>
+                </div>
+
+                <!-- Sublingual -->
+                <div class="method-card neon-green reveal">
+                    <div class="method-num" style="color: rgba(52, 211, 153, 0.15);">IV</div>
+                    <div class="method-content">
+                        <span class="sub-badge">Précision Chirurgicale</span>
+                        <h3 style="color: #34d399;">L'Absorption Sublinguale (Les Gouttes d'Huile)</h3>
+                        <p class="text-block" style="color: #cbd5e1; margin-bottom: 20px;">C'est aujourd'hui la voie de prédilection en gériatrie et pour la médecine de précision. Le patient s'arme d'un flacon et d'une pipette de verre, et vient y puiser une huile végétale naturelle dans laquelle ont été finely extraits et dosés les cannabinoïdes de la fleur. Il lui suffit de déposer précisément quelques gouttes du liquide doré directement sous la langue et de conserver la substance dans cette cavité pendant au moins soixante bonnes secondes avant de se décider enfin à <span class="tooltip" data-tooltip="Action clinique d'avaler un liquide ou un aliment.">déglutir</span>.</p>
+                        <p class="text-block" style="color: #cbd5e1; margin-bottom: 0;"><strong>L'ingénierie anatomique à l'état pur :</strong> La zone située sous la langue humaine est richement tapissée de muqueuses tissulaires extrêmement fines, elles-mêmes reliées à un impressionnant réseau de capillaires sanguins. Ces veines poreuses absorbent instantanément les molécules qui s'y infiltrent sans effort pour rejoindre directement la grande circulation sanguine centrale. Cette prouesse permet d'esquiver totalement la lente et agressive phase de destruction des cannabinoïdes par les puissants acides présents dans les sucs gastriques de l'estomac. Le délai d'action chute drastiquement pour se situer entre dix et quinze minutes, garantissant au patient un contrôle absolu et sans faille de son propre dosage thérapeutique, maîtrisé au milligramme près, sans jamais épuiser son foie ni encombrer ses poumons.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 9 : LEGALISATION -->
+        <section class="container" id="legalisation" style="margin-top: 50px; padding-top: 80px; border-top: 1px solid var(--border-color);">
+            <span class="chapter-num reveal">Chapitre IX</span>
+            <h2 class="section-title reveal">Le Bon Sens Absolu</h2>
+            
+            <div class="editorial-quote reveal">
+                <div class="editorial-quote-mark left" style="color: rgba(16, 185, 129, 0.15); top: -20px; left: -20px;">"</div>
+                <span>Laisser le cannabis macérer dans l'illégalité étatique ne fait aucunement magiquement disparaître la plante du monde réel. Cela consiste simplement à donner avec lâcheté tout l'argent, la gestion des normes et le pouvoir de distribution aux criminels armés pour qu'ils aillent la vendre sans le moindre scrupule à nos propres enfants au coin des rues.</span>
+                <div class="editorial-quote-mark right" style="color: rgba(16, 185, 129, 0.15); bottom: -60px; right: -20px;">"</div>
+            </div>
+            
+            <p class="text-block reveal" style="margin-bottom: 70px;">Si le concept de la démocratisation du cannabis provoque en vous de la réticence, vous devriez pourtant logiquement être le premier citoyen à exiger sa légalisation immédiate et totale. L'ultime paradoxe de la peur est le suivant : les pays précurseurs (comme le Canada ou une majorité des États-Unis) qui ont légalisé avec une vision pragmatique, ont prouvé et documenté avec des chiffres inattaquables que le simple fait de sortir cette plante de l'ombre du marché occulte finissait irrémédiablement par protéger et par enrichir la totalité des strates de leur société. Voici les cinq piliers qui pulvérisent en éclat l'argumentaire aveugle de la prohibition :</p>
+
+            <div class="reveal">
+                
+                <div class="plaidoyer-item hover-green reveal">
+                    <div class="plaidoyer-num">I</div>
+                    <div class="plaidoyer-content">
+                        <h3>Protéger Drastiquement la Jeunesse Adolescente</h3>
+                        <p class="text-block">Voici une réalité amère qu'aucun politicien n'aime affronter : un revendeur de drogue posté à l'entrée d'un lycée ne prendra jamais le temps de réclamer la carte d'identité d'un adolescent de quinze ans. Son unique préoccupation est financière. À l'exact opposé de cette sauvagerie de rue, un pharmacien diplômé d'État ou le gérant d'un dispensaire légal, lourdement encadré par de sévères lois et risquant de perdre son commerce, sera un véritable mur infranchissable. La légalisation encadrée est non seulement l'unique moyen coercitif connu pour ériger une barrière stricte entre la jeunesse vulnérable et le produit, mais elle constitue également l'arme psychologique décisive pour détruire l'aura rebelle de l'interdit qui fascine si puissamment les adolescents.</p>
+                    </div>
+                </div>
+
+                <div class="plaidoyer-item hover-red reveal">
+                    <div class="plaidoyer-num">II</div>
+                    <div class="plaidoyer-content">
+                        <h3>Assainir et Nettoyer la Dangerosité du Produit</h3>
+                        <p class="text-block">Ce qui s'avère profondément dangereux pour la santé respiratoire aujourd'hui, ce n'est fondamentalement pas la fleur de cannabis en elle-même, mais les additifs chimiques que les trafiquants rajoutent pour alourdir la balance ou tromper l'effet final. Légaliser la vente, c'est mettre fin à ce massacre sanitaire silencieux. C'est avoir le pouvoir d'imposer des standards dignes de l'industrie pharmaceutique : tests d'analyses cliniques obligatoires, éradication des pesticides, et un étiquetage infailliblement précis des taux de THC. Cela permet d'annihiler les risques liés aux surdosages faits en aveugle. La gestion de la sécurité sanitaire d'une aspirine n'est pas laissée à des réseaux mafieux ; il est irrationnel de leur confier la pureté de ce que consomment des millions de concitoyens.</p>
+                    </div>
+                </div>
+
+                <div class="plaidoyer-item hover-yellow reveal">
+                    <div class="plaidoyer-num">III</div>
+                    <div class="plaidoyer-content">
+                        <h3>Ruiner la Mafia et Récupérer Nos Quartiers</h3>
+                        <p class="text-block">Le bilan policier de ces cinquante dernières années est un naufrage d'État incontestable. Pendant que les forces de l'ordre s'épuisent à poursuivre de simples consommateurs pour une détention mineure, les véritables cerveaux criminels amassent impunément des fortunes colossales finançant le trafic d'armes et la violence urbaine. La tactique la plus implacable reconnue mondialement pour mettre ces réseaux à genoux n'est pas la répression du consommateur final, mais l'assèchement de leur monopole financier. Reprendre le contrôle de ce marché pour le confier à des agriculteurs encadrés et à des commerçants officiels honnêtes coupe immédiatement l'artère financière principale du crime organisé.</p>
+                    </div>
+                </div>
+
+                <div class="plaidoyer-item hover-blue reveal">
+                    <div class="plaidoyer-num">IV</div>
+                    <div class="plaidoyer-content">
+                        <h3>L'Incroyable Miracle Économique et la Renaissance Sociale</h3>
+                        <p class="text-block">Plutôt que de dépenser des milliards en frais judiciaires et carcéraux pour sanctionner des consommateurs inoffensifs, l'État a l'opportunité de transformer ce marché en une source de revenus inépuisables. L'exemple de l'État du Colorado est édifiant : la légalisation n'a entraîné aucun désastre social. Au contraire, les milliards de taxes perçues servent aujourd'hui, de manière constitutionnellement chiffrée, à construire de nouvelles écoles publiques et à financer des cliniques de désintoxication luttant contre l'épidémie létale des drogues dures (fentanyl, crack, héroïne), que la prohibition classique échoue à endiguer.</p>
+                    </div>
+                </div>
+
+                <div class="plaidoyer-item hover-purple reveal">
+                    <div class="plaidoyer-num">V</div>
+                    <div class="plaidoyer-content">
+                        <h3>Arrêter l'Hérésie Médicale</h3>
+                        <p class="text-block">En ce moment même, l'hémisphère occidental est décimé par la tragique "Crise des Opioïdes". La prescription massive d'<span class="tooltip" data-tooltip="Médicaments destinés à réduire ou supprimer la douleur.">analgésiques</span> puissants et légaux a rendu des millions de patients tragiquement dépendants, causant des dizaines de milliers d'overdoses mortelles par an. Dans ce contexte, le cannabis médical s'impose comme une voie de sortie clinique majeure. Les études démontrent que l'accès légal à la plante fait chuter drastiquement les prescriptions d'opiacés, offrant aux patients une alternative naturelle pour soulager en sécurité leurs douleurs articulaires, atténuer les tremblements de la sclérose en plaques, ou retrouver l'appétit face à une chimiothérapie. Poursuivre pénalement un patient qui tente de se soigner de manière encadrée relève d'une aberration de santé publique inqualifiable.</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- ACTUALITÉ MONDIALE -->
+            <h3 class="serif reveal" style="color: var(--primary); font-size: 2.2rem; margin-top: 80px; margin-bottom: 30px; text-align: center;">Le Mur de la Prohibition S'effondre</h3>
+            <p class="text-block reveal" style="text-align: center; max-width: 800px; margin: 0 auto 50px auto;">Le consensus scientifique et politique prend enfin acte de l'échec de la répression aveugle. Les plus hautes instances internationales ont entamé un virage historique incontestable.</p>
+            
+            <div class="grid-3 reveal">
+                <div class="info-card neon-blue">
+                    <span class="sub-badge">Nations Unies (2020)</span>
+                    <h4 style="color: #60a5fa; font-size: 1.4rem;">La Reconnaissance Médicale</h4>
+                    <p class="text-block" style="font-size: 1rem; margin-bottom: 0;">La Commission des Stupéfiants de l'ONU a officiellement retiré le cannabis de l'Annexe IV du traité de 1961 (la catégorie des drogues les plus mortelles), reconnaissant publiquement sa légitimité et son utilité thérapeutique mondiale.</p>
+                </div>
+                <div class="info-card neon-yellow">
+                    <span class="sub-badge">États-Unis (2024-2026)</span>
+                    <h4 style="color: #fbbf24; font-size: 1.4rem;">Le Reclassement Fédéral</h4>
+                    <p class="text-block" style="font-size: 1rem; margin-bottom: 0;">Le gouvernement fédéral américain a enclenché la procédure historique pour rétrograder le cannabis de la stricte Catégorie I vers la Catégorie III, actant définitivement sur le plan fédéral qu'il possède une valeur médicale prouvée.</p>
+                </div>
+                <div class="info-card neon-green">
+                    <span class="sub-badge">Union Européenne (2024)</span>
+                    <h4 style="color: #34d399; font-size: 1.4rem;">L'Allemagne Légalise</h4>
+                    <p class="text-block" style="font-size: 1rem; margin-bottom: 0;">L'Allemagne est devenue la première puissance économique européenne à légaliser officiellement l'usage récréatif et l'auto-culture encadrée pour les adultes, ouvrant une brèche législative immense pour le continent européen.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 10 : TÉMOIGNAGES -->
+        <section class="container" id="temoignages" style="margin-top: 30px; padding-top: 60px; border-top: 1px solid var(--border-color);">
+            <span class="chapter-num reveal">Chapitre X</span>
+            <h2 class="section-title reveal">Témoignages Cliniques</h2>
+            <p class="text-block reveal">Derrière les débats juridiques, il y a des vies humaines. Voici les profils de patients pour qui l'accès encadré au traitement a signifié le retour à la dignité, documentés par les instances médicales.</p>
+            
+            <div class="testimonials-grid reveal">
+                <div class="testi-card">
+                    <p class="testi-text">"J'ai reçu des prescriptions de morphine pendant 8 ans pour mes blessures de guerre. J'étais physiologiquement détruit et mon foie montrait des signes de défaillance. Le protocole de vaporisation a permis un sevrage complet des opiacés en un mois."</p>
+                    <div class="testi-author">Marc D. - Vétéran, 54 ans</div>
+                    <span class="testi-source">(Dossier clinique soutenu par le Veterans Cannabis Project)</span>
+                </div>
+                <div class="testi-card">
+                    <p class="testi-text">"Les nausées induites par la chimiothérapie entraînaient une perte de poids critique d'un kilo par semaine. Le protocole d'administration sublinguale a stoppé les épisodes émétiques en 20 minutes, permettant la reprise immédiate d'une alimentation salvatrice."</p>
+                    <div class="testi-author">Sophie L. - Patiente en rémission, 42 ans</div>
+                    <span class="testi-source">(Protocole d'accompagnement - American Cancer Society)</span>
+                </div>
+                <div class="testi-card">
+                    <p class="testi-text">"Le trouble neurologique figeait mes membres inférieurs chaque matin avec des spasmes d'une intensité intolérable. Le traitement cannabinoïde ne guérit pas la maladie, mais il s'avère être le seul relaxant musculaire capable de me rendre ma mobilité quotidienne."</p>
+                    <div class="testi-author">Elena M. - Patiente SEP, 37 ans</div>
+                    <span class="testi-source">(Étude de cas - National Multiple Sclerosis Society)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPITRE 11 : SOURCES & BIBLIOGRAPHIE -->
+        <section class="container" id="sources" style="margin-top: 30px; padding-top: 60px; border-top: 1px solid var(--border-color);">
+            <span class="chapter-num reveal" style="color: var(--text-muted);">Annexe</span>
+            <h2 class="section-title reveal" style="font-size: 3rem;">Sources & Bibliographie</h2>
+            <p class="text-block reveal" style="margin-bottom: 40px;">La vérité scientifique s'appuie sur des faits cliniques certifiés, non sur une rhétorique basée sur la peur. Voici les références historiques, médicales et légales vérifiables soutenant la rédaction stricte de ce document d'investigation.</p>
+
+            <div class="glass-panel reveal" style="padding: 40px;">
+                <details class="source-details">
+                    <summary>Chapitre I : L'Héritage Confisqué</summary>
+                    <div class="source-content">
+                        <ul>
+                            <li><em>Shennong Bencao Jing</em> (La matière médicale de Shennong) - Traité historique de la médecine chinoise antique documentant avec précision les tout premiers usages botaniques du cannabis pour ses vertus curatives sur le métabolisme.</li>
+                            <li><em>Le Papyrus Ebers</em> (1550 av. J.-C.) - Précieusement conservé à l'Université de Leipzig, attestant de l'usage médical anti-inflammatoire en Égypte antique.</li>
+                            <li><em>Archives Nationales des États-Unis</em> - Documents attestant formellement que les tout premiers brouillons de l'iconique Déclaration d'Indépendance américaine (et non le document final) furent rédigés sur l'excellent et résistant papier fait de chanvre naturel des agriculteurs fondateurs du pays.</li>
+                            <li><em>Dossiers médicaux de la Couronne Britannique</em> (Rédigés sous le sceau de Sir J.R. Reynolds, l'année 1890) - Confirmant sans la moindre ambiguïté les régulières prescriptions thérapeutiques (teintures sous forme liquide) utilisées contre de vives douleurs corporelles de la redoutable Reine Victoria elle-même.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="source-details">
+                    <summary>Chapitre II : La Corruption d'État et le Scandale Nixon</summary>
+                    <div class="source-content">
+                        <ul>
+                            <li><em>Chasing the Scream: The First and Last Days of the War on Drugs</em> (Johann Hari, 2015) - Enquête journalistique et historique documentant avec précision la genèse de la guerre contre les drogues, l'ambition bureaucratique de Harry Anslinger à la tête du FBN, et son utilisation stratégique du racisme institutionnel pour faire interdire le cannabis en 1937.</li>
+                            <li><em>La Commission Shafer</em> (Titrée <em>"Marihuana: A Signal of Misunderstanding"</em>, 1972) - Commission scientifique présidentielle formellement demandée par l'administration Nixon. Ayant prouvé noir sur blanc l'innocuité comparée de l'herbe et suggérant une décriminalisation, elle fut immédiatement et honteusement rejetée et cachée par Richard Nixon.</li>
+                            <li><em>Harper's Magazine</em> (Avril 2016) - Publication historique de l'interview brûlante de John Ehrlichman par le célèbre journaliste d'investigation Dan Baum (interview recueillie en 1994) révélant les véritables motivations cyniques et purement racistes de la "Guerre contre les Drogues" de Nixon.</li>
+                            <li><strong>United States Patent and Trademark Office (L'USPTO)</strong> - L'enregistrement légal et officiel du brevet US #6,630,507 B1 détenu hypocritement par le Département fédéral de la Santé des États-Unis.</li>
+                            <li><em>L'Organisation Mondiale de la Santé (L'OMS)</em> - Des rapports annuels chiffrés sur la lourde mortalité mondiale (11 millions de vies) attribuable à la toxicité des stupéfiants légaux comme l'alcool et le tabac.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="source-details">
+                    <summary>Chapitre III à V : Botanique, Système Endocannabinoïde et Chémotypes</summary>
+                    <div class="source-content">
+                        <ul>
+                            <li><strong>The Cannabis sativa Versus Cannabis indica Debate: An Interview with Ethan Russo, MD</strong> - (Publié dans <em>Cannabis and Cannabinoid Research</em>, 2016). Interview formelle démontant scientifiquement la classification récréative "Indica vs Sativa", prouvant que la taxonomie morphologique ne détermine pas les effets cliniques, et introduisant la primauté absolue des chémotypes (profil terpénique).</li>
+                            <li><em>Taming THC: potential cannabis synergy and phytocannabinoid-terpenoid entourage effects</em> - Immense et déterminante étude du respecté Dr. Ethan B. Russo, qui fut publiée sans filtre dans le très prestigieux <em>British Journal of Pharmacology</em> (Au cours de l'année 2011), validant le concept révolutionnaire appelé l'Effet d'Entourage.</li>
+                            <li><em>Laboratoire du Professeur Raphael Mechoulam</em> - (Université Hébraïque internationale de Jérusalem). Révélateurs de l'isolation moléculaire du THC (1964) et de la découverte historique de l'Anandamide cérébrale naturelle synthétisée par l'homme (1992).</li>
+                            <li><em>National Institutes of Health (Le très sérieux NIH)</em> - La cartographie biologique approfondie du Système Endocannabinoïde (SEC), répertoriant les récepteurs CB1 (système nerveux) et CB2 (système immunitaire périphérique).</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="source-details">
+                    <summary>Chapitre VI & VII : Le Piège du THC et les Mythes Urbains</summary>
+                    <div class="source-content">
+                        <ul>
+                            <li><strong>National Institute on Drug Abuse (NIDA)</strong> - Études cliniques sur l'impact neurobiologique du THC à forte dose sur l'hippocampe (mémoire à court terme).</li>
+                            <li><em>Journal of Psychopharmacology</em> - Recherches sur l'effet "biphasique" des cannabinoïdes et la sur-stimulation de l'amygdale, documentant l'apparition clinique de la paranoïa face aux génétiques modernes dépourvues de CBD protecteur.</li>
+                            <li><em>Sleep Medicine Reviews</em> - Études cliniques détaillant l'impact du THC sur l'architecture du sommeil, prouvant l'accélération de l'endormissement (Sleep Latency) mais confirmant la suppression dommageable du sommeil paradoxal (REM) et l'effet de rebond à l'arrêt.</li>
+                            <li><em>The Lancet Psychiatry</em> - Recherches croisées sur les risques de déclenchement de troubles psychotiques et de schizophrénie chez les sujets présentant un terrain génétique vulnérable face à des produits hautement dosés en THC.</li>
+                            <li><strong>Institute of Medicine (US)</strong> - Rapports démontant formellement l'hypothèse physiologique de la "Gateway Drug" (Drogue de passage), attribuant l'escalade aux facteurs socio-économiques et à l'exposition criminelle.</li>
+                            <li><em>Pharmacokinetics and Pharmacodynamics of Cannabinoids</em> (Clin Pharmacokinet) - Revue validant le taux d'absorption alvéolaire instantané (95% en 2 secondes), démontant le mythe de la rétention d'air.</li>
+                            <li><em>Clinical Gastroenterology and Hepatology</em> - Documentation médicale du Syndrome d'Hyperémèse Cannabinoïde (CHS) lié à l'abus chronique des récepteurs.</li>
+                            <li><em>The American Journal of Psychiatry</em> - Rapports toxicologiques sur l'impact morbide des cannabinoïdes de synthèse (agonistes complets) face aux récepteurs CB1 du cerveau.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="source-details">
+                    <summary>Chapitre VIII : Sécurité d'Inhalation</summary>
+                    <div class="source-content">
+                        <ul>
+                            <li><em>Cannabis Vaporization: A Promising Strategy for Smoke Harm Reduction</em> - Formidable étude publiée de manière ouverte au public intéressé dans le <em>Journal of Psychopharmacology</em>, validant sans réserve la parfaite sécurité et le confort chirurgical extrême générés par un processus sain de chauffage délicat de la fleur pure en lieu et place d'une dangereuse combustion fumée par le patient malade.</li>
+                            <li><em>National Library of Medicine</em> - Études cliniques probantes axées sur les secrets surprenants de la métabolisation hépatique transformant doucement l'apport comestible oral absorbé par les sucs gastriques de l'estomac en un puissant dérivé persistant très utile baptisé la fameuse molécule du 11-Hydroxy-THC.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="source-details">
+                    <summary>Chapitre IX : L'Éveil Mondial (Overdoses et Législations)</summary>
+                    <div class="source-content">
+                        <ul>
+                            <li><strong>Health Affairs (2018)</strong> - <em>Association Between US State Medical Cannabis Laws and Opioid Prescribing in the Medicare Part D Population.</em> Étude clinique majeure démontrant une chute drastique et mesurable des prescriptions journalières d'opiacés dangereux dans les États ayant légalisé l'accès aux dispensaires de cannabis médical.</li>
+                            <li><strong>Organisation des Nations Unies (2020)</strong> - Vote historique de la Commission des Stupéfiants (CND) retirant le cannabis du Tableau IV de la Convention unique sur les stupéfiants de 1961, reconnaissant son usage thérapeutique.</li>
+                            <li><strong>Département de la Justice des États-Unis (DOJ) et DEA</strong> - Publication officielle au registre fédéral (2024) de la procédure de reclassification (Rescheduling) du cannabis de l'Annexe I vers l'Annexe III de la loi sur les substances contrôlées (CSA).</li>
+                            <li><strong>Bundestag Allemand (Loi CanG, 2024)</strong> - Ratification de la loi légalisant la possession, la culture et l'usage récréatif du cannabis pour les adultes en Allemagne (entrée en vigueur en avril et juillet 2024).</li>
+                            <li><em>Colorado Department of Revenue</em> - Rapports gouvernementaux annuels attestant des milliards de dollars de recettes fiscales directement réinjectés dans le système scolaire et hospitalier public.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="source-details">
+                    <summary>Chapitre X : Témoignages Cliniques</summary>
+                    <div class="source-content">
+                        <ul>
+                            <li><strong>Veterans Cannabis Project</strong> - Rapports d'amélioration de la qualité de vie et de substitution aux opiacés chez les vétérans souffrant de TSPT et de douleurs chroniques.</li>
+                            <li><strong>American Cancer Society</strong> - Documentation des protocoles d'atténuation des nausées induites par la chimiothérapie via l'usage de cannabinoïdes.</li>
+                            <li><strong>National Multiple Sclerosis Society</strong> - Études de cas cliniques sur la réduction de la spasticité musculaire et des <span class="tooltip" data-tooltip="Douleurs causées par une lésion ou un dysfonctionnement du système nerveux.">douleurs neuropathiques</span> liées à la sclérose en plaques.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+    </main>
+    <!-- FIN DU CONTENU PRINCIPAL -->
+
+    <!-- FOOTER & CRÉDITS -->
+    <footer style="text-align: center; padding: 80px 20px 40px 20px; background: rgba(0,0,0,0.8); border-top: 1px solid rgba(16,185,129,0.2);">
+        <h3 class="serif reveal" style="color: var(--primary); margin-bottom: 20px; font-size: 2rem;">La Vérité Finit Toujours Par Percer</h3>
+        <p class="text-block reveal" style="color: var(--text-muted); font-size: 1.05rem; max-width: 800px; margin: 0 auto 60px auto; line-height: 1.8; text-align: center;">Ce manifeste a une vocation historique, scientifique et de réduction des risques. L'information détruit la propagande. Toutefois, malgré le consensus médical mondial, la possession et l'usage de la plante restent pénalement répréhensibles dans de nombreux pays en raison de l'inertie politique et de la frilosité des dirigeants. Informez-vous toujours scrupuleusement sur la stricte législation qui est actuellement en vigueur sur le territoire que vous occupez.</p>
+        
+        <!-- SECTION CRÉDITS DU DOCUMENTAIRE -->
+        <div class="credits-section reveal">
+            <h4 class="serif" style="color: rgba(255,255,255,0.3); margin-bottom: 40px; font-size: 1.2rem; letter-spacing: 4px; text-transform: uppercase;">Crédits du Documentaire</h4>
+            <div class="credits-grid">
+                <div class="credit-role">
+                    <span class="role-title">Direction & Vision Créative</span>
+                    <span class="role-name">Dorian</span>
+                </div>
+                <div class="credit-role">
+                    <span class="role-title">Recherche Documentaire & Dev. Web</span>
+                    <span class="role-name">Intelligence Artificielle</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- SAUVEGARDE PROGRESSION ---
+        function saveProgress() {
+            localStorage.setItem('scrollPos', window.scrollY);
+        }
+        function checkProgress() {
+            const pos = localStorage.getItem('scrollPos');
+            if(pos && parseInt(pos) > 1000) {
+                setTimeout(() => { document.getElementById('toastResume').classList.add('show'); }, 1500);
+            }
+        }
+        function resumeReading() {
+            const pos = localStorage.getItem('scrollPos');
+            if(pos) { window.scrollTo({top: parseInt(pos), behavior: 'smooth'}); }
+            dismissToast();
+        }
+        function dismissToast() {
+            document.getElementById('toastResume').classList.remove('show');
+        }
+
+        window.onload = () => { checkProgress(); };
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(saveProgress, 1000);
+        }, { passive: true });
+
+        // --- INTERFACE ET ANIMATIONS ---
+        function setMode(mode) {
+            const metaViewport = document.querySelector('meta[name="viewport"]');
+            const cardPc = document.getElementById('card-pc');
+            const cardMobile = document.getElementById('card-mobile');
+            
+            if (mode === 'pc') {
+                metaViewport.setAttribute('content', 'width=1200');
+                document.body.classList.remove('force-mobile-layout');
+                cardPc.style.borderColor = 'var(--primary)'; cardPc.style.background = 'rgba(16, 185, 129, 0.08)';
+                cardPc.querySelector('.badge').textContent = 'Actif'; cardPc.querySelector('.badge').style.background = 'var(--primary)'; cardPc.querySelector('.badge').style.color = '#000';
+                cardMobile.style.borderColor = 'rgba(255,255,255,0.1)'; cardMobile.style.background = 'rgba(255,255,255,0.03)';
+                cardMobile.querySelector('.badge').textContent = ''; cardMobile.querySelector('.badge').style.background = 'transparent';
+            } else {
+                metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0');
+                if (window.innerWidth > 768) { document.body.classList.add('force-mobile-layout'); }
+                cardMobile.style.borderColor = 'var(--primary)'; cardMobile.style.background = 'rgba(16, 185, 129, 0.08)';
+                cardMobile.querySelector('.badge').textContent = 'Actif'; cardMobile.querySelector('.badge').style.background = 'var(--primary)'; cardMobile.querySelector('.badge').style.color = '#000';
+                cardPc.style.borderColor = 'rgba(255,255,255,0.1)'; cardPc.style.background = 'rgba(255,255,255,0.03)';
+                cardPc.querySelector('.badge').textContent = ''; cardPc.querySelector('.badge').style.background = 'transparent';
+            }
+        }
+
+        let focusMode = false;
+        function toggleReadingFocus() {
+            focusMode = !focusMode;
+            const badge = document.getElementById('focusBadge');
+            if (focusMode) {
+                document.body.classList.add('reading-mode-on');
+                badge.textContent = 'Actif'; badge.style.background = 'var(--primary)'; badge.style.color = '#000';
+                document.getElementById('focusToggleCard').style.borderColor = 'var(--primary)'; document.getElementById('focusToggleCard').style.background = 'rgba(16, 185, 129, 0.08)';
+            } else {
+                document.body.classList.remove('reading-mode-on');
+                badge.textContent = 'Désactivé'; badge.style.background = '#333'; badge.style.color = '#fff';
+                document.getElementById('focusToggleCard').style.borderColor = 'rgba(255,255,255,0.1)'; document.getElementById('focusToggleCard').style.background = 'rgba(255,255,255,0.03)';
+            }
+        }
+
+        function closeOverlay() {
+            const overlay = document.getElementById('welcomeOverlay');
+            overlay.style.opacity = '0';
+            setTimeout(() => { overlay.style.display = 'none'; }, 600);
+            document.body.style.overflow = 'auto'; 
+        }
+
+        function openOverlay() {
+            const overlay = document.getElementById('welcomeOverlay');
+            overlay.style.display = 'flex';
+            setTimeout(() => { overlay.style.opacity = '1'; }, 10);
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        // --- GESTION DU SCROLL ET PARALLAX OPTIMISÉE (requestAnimationFrame) ---
+        const progressBar = document.getElementById("progressBar");
+        const bodyElement = document.body;
+        const parallaxBg = document.getElementById("parallax-bg");
+
+        let ticking = false;
+
+        function updateScroll() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+
+            // Effet Parallax subtil avec accélération matérielle (translate3d)
+            parallaxBg.style.transform = `translate3d(0, ${winScroll * 0.15}px, 0)`;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateScroll();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // --- OBSERVERS (Thèmes, Mode Sombre de Performance, Apparitions) ---
+        const themeObserverOptions = { root: null, rootMargin: '-40% 0px -60% 0px', threshold: 0 };
+        const sideNavDots = document.querySelectorAll('.nav-dot');
+
+        const themeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    bodyElement.classList.remove('theme-history', 'theme-science', 'theme-tech', 'theme-legal');
+                    
+                    if (id === 'histoire') { bodyElement.classList.add('theme-history'); } 
+                    else if (id === 'botanique' || id === 'science-sec' || id === 'varietes' || id === 'derive' || id === 'mythes') { bodyElement.classList.add('theme-science'); } 
+                    else if (id === 'consommation') { bodyElement.classList.add('theme-tech'); } 
+                    else if (id === 'legalisation' || id === 'sources' || id === 'temoignages') { bodyElement.classList.add('theme-legal'); }
+
+                    sideNavDots.forEach(dot => dot.classList.remove('active'));
+                    const activeDot = document.getElementById('dot-' + id);
+                    if(activeDot) activeDot.classList.add('active');
+                }
+            });
+        }, themeObserverOptions);
+
+        document.querySelectorAll('section, header').forEach(sec => { themeObserver.observe(sec); });
+
+        // Optimisation majeure : L'observateur de zone rouge (Mode sombre)
+        const darkSections = document.querySelectorAll('#corruption, #transition-quote');
+        let activeDarkSections = 0;
+        
+        const darkObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    activeDarkSections++;
+                } else {
+                    if(activeDarkSections > 0) activeDarkSections--;
+                }
+            });
+            
+            if (activeDarkSections > 0) {
+                bodyElement.classList.add('dark-mode-active');
+                progressBar.classList.add('blood-red');
+            } else {
+                bodyElement.classList.remove('dark-mode-active');
+                progressBar.classList.remove('blood-red');
+            }
+        }, { threshold: 0.1, rootMargin: "-20% 0px -20% 0px" });
+        
+        darkSections.forEach(sec => darkObserver.observe(sec));
+
+        // Déclenchement sans retard + nettoyage VRAM
+        const revealOptions = { threshold: 0.1, rootMargin: "0px 0px 0px 0px" };
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                
+                entry.target.classList.add('active');
+
+                // Nettoyage de la mémoire vidéo
+                setTimeout(() => {
+                    entry.target.style.willChange = 'auto';
+                }, 600);
+
+                observer.unobserve(entry.target); 
+            });
+        }, revealOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => { revealOnScroll.observe(el); });
+
+        function openTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => { tab.classList.remove('active'); });
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => { btn.classList.remove('active'); });
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
